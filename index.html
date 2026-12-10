@@ -128,6 +128,9 @@ h3.title span{color:var(--acc)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tags span{font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--mut)}
 .pj .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.vis.nl{background:radial-gradient(circle at 50% 40%,#1E4FD8 0%,#0C1F5C 55%,#08112B 100%);gap:14px;align-content:center}
+.vis.nl img{width:min(150px,40%);height:auto;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.vis.nl small{font-size:13px;font-style:italic;color:#C9D6FF;text-align:center;padding:0 14px}.vis.nl small b{color:#FF8A8A;font-weight:500}
 .win{width:76%;background:#fff;color:#1B1B1B;border-radius:14px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}.dots i:first-child{background:#FF6B6B}
 .bar{height:9px;background:#EEF1F4;border-radius:5px;margin-bottom:8px}
@@ -292,13 +295,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
       <h3 class="title">Things I've <span>built</span></h3>
       <div class="projs">
         <div class="pj">
-          <div class="vis" style="background:linear-gradient(135deg,#0F3B57,#0A1A2A)">
-            <div class="win">
-              <div class="dots"><i></i><i></i><i></i></div>
-              <div style="font-weight:600;margin-bottom:10px">🧪 Nine Medical Laboratory</div>
-              <div class="bar" style="width:85%"></div><div class="bar" style="width:60%;margin-bottom:14px"></div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><i style="height:40px;border-radius:10px;background:#3DDCFF"></i><i style="height:40px;border-radius:10px;background:#EEF1F4"></i><i style="height:40px;border-radius:10px;background:#EEF1F4"></i></div>
-            </div>
+          <div class="vis nl">
+            <img src="img/ninelab-logo.png" alt="Nine Medical Laboratory logo">
+            <small>&ldquo;Quality is our goal, <b>Service is our habit.</b>&rdquo;</small>
           </div>
           <div class="in">
             <div class="k">Capstone · Web system</div>

@@ -9,452 +9,399 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-  // apply saved theme before paint (no flash)
+  // saved theme before paint (dark is default)
   (function(){try{var t=localStorage.getItem('ej-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <style>
 :root{
-  --bg:#F6F1E8; --card:#FFFFFF; --ink:#1B1B1B; --mut:#6E6A63; --soft:#55514A;
-  --line:#E4DCCF; --ring:#D9CFBF; --acc:#F28C28; --acc-soft:rgba(242,140,40,.18);
-  --nav:#1B1B1B; --nav-ink:#CFCAC1; --chip:#FFFFFF; --shadow:0 20px 50px rgba(0,0,0,.06);
+  --bg:#070A0F; --panel:#0D121A; --card:#111823; --card2:#151E2B; --line:#1E2836; --line2:#2A3648;
+  --ink:#EEF2F7; --mut:#8C97A8; --soft:#B7C0CD; --acc:#3DDCFF; --acc-ink:#04131A; --acc-soft:rgba(61,220,255,.14);
+  --glow:rgba(61,220,255,.25); --shadow:0 20px 50px rgba(0,0,0,.35);
 }
-[data-theme="dark"]{
-  --bg:#121110; --card:#1C1A18; --ink:#F3EEE6; --mut:#A39D93; --soft:#C3BDB2;
-  --line:#2E2B27; --ring:#3A3631; --acc:#F59A3E; --acc-soft:rgba(245,154,62,.18);
-  --nav:#0A0A09; --nav-ink:#B5AFA5; --chip:#1C1A18; --shadow:0 20px 50px rgba(0,0,0,.35);
+[data-theme="light"]{
+  --bg:#EEF2F6; --panel:#FFFFFF; --card:#FFFFFF; --card2:#F4F7FA; --line:#E1E7EE; --line2:#CFD8E3;
+  --ink:#0E1621; --mut:#5F6B7B; --soft:#3E4A5A; --acc:#0098C7; --acc-ink:#FFFFFF; --acc-soft:rgba(0,152,199,.12);
+  --glow:rgba(0,152,199,.18); --shadow:0 20px 50px rgba(15,30,50,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:'Poppins',sans-serif;transition:background .3s,color .3s;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:0}
+img{display:block;max-width:100%}
 
-/* ---------- NAV ---------- */
-header{position:sticky;top:0;z-index:50;padding-top:18px}
-nav{background:var(--nav);color:#fff;border-radius:999px;padding:10px 12px 10px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
-.logo i{width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:13px;color:#1B1B1B;font-weight:700}
-.links{display:flex;gap:4px;font-size:14px}
-.links a{padding:9px 16px;border-radius:999px;color:var(--nav-ink);transition:.2s}
-.links a:hover{color:#fff}
-.links a.on{background:var(--acc);color:#1B1B1B;font-weight:500}
-.act{display:flex;gap:10px;align-items:center}
-.icbtn{width:40px;height:40px;border-radius:50%;border:1px solid #3a3a3a;background:transparent;color:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer;transition:.2s}
-.icbtn:hover{border-color:var(--acc);color:var(--acc)}
-.talk{background:#fff;color:#1B1B1B;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:500;transition:.2s}
-.talk:hover{background:var(--acc)}
-.menu{display:none}
-.mobile{display:none;position:absolute;left:40px;right:40px;top:84px;background:var(--nav);border-radius:24px;padding:12px;flex-direction:column;gap:4px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.mobile a{color:var(--nav-ink);padding:12px 16px;border-radius:14px}
-.mobile a.on{background:var(--acc);color:#1B1B1B}
-.mobile.open{display:flex}
+.app{display:grid;grid-template-columns:300px 1fr;gap:22px;max-width:1440px;margin:0 auto;padding:22px}
 
-/* ---------- HERO ---------- */
-.hero{position:relative;text-align:center;padding-top:40px}
-.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:999px;padding:7px 16px 7px 8px;font-size:13px;background:var(--card)}
-.badge b{width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-size:11px;color:#1B1B1B}
-h1{font-size:clamp(40px,6.4vw,78px);line-height:1.05;margin:16px 0 6px;font-weight:600;letter-spacing:-.02em}
-h1 span{color:var(--acc)}
-h1 em{font-style:normal;display:inline-block;font-size:.6em;margin-left:4px;vertical-align:middle;animation:twinkle 3s ease-in-out infinite}
-@keyframes twinkle{50%{transform:rotate(20deg) scale(.85)}}
-.sub{font-size:clamp(15px,1.6vw,20px);color:var(--mut)}
-.spin{position:absolute;right:130px;top:90px;width:120px;height:120px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-.spin svg{position:absolute;inset:0;animation:rot 14s linear infinite}
-.spin svg text{fill:var(--bg)}
-.spin b{width:44px;height:44px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#1B1B1B;font-size:20px;transition:.3s}
-.spin:hover b{transform:rotate(45deg)}
-@keyframes rot{to{transform:rotate(360deg)}}
+/* ---------- SIDEBAR ---------- */
+aside{position:sticky;top:22px;height:calc(100vh - 44px);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px 18px;display:flex;flex-direction:column;overflow-y:auto}
+.prof{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.ava{width:108px;height:108px;border-radius:50%;margin:0 auto;padding:4px;background:conic-gradient(var(--acc),#7C5CFF,var(--acc))}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1B2533}
+.prof small{display:block;margin-top:14px;font-size:12px;color:var(--mut)}
+.prof h2{font-size:20px;font-weight:600;margin-top:2px}
+.soc{display:flex;justify-content:center;gap:8px;margin:14px 0}
+.soc a{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--soft);transition:.2s}
+.soc a:hover{border-color:var(--acc);color:var(--acc)}
+.pbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:13px;padding:11px 16px;border-radius:12px;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);box-shadow:none}
+nav.menu{display:flex;flex-direction:column;gap:4px;padding:18px 0}
+nav.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-size:14px;color:var(--soft);transition:.2s}
+nav.menu a i{font-style:normal;width:22px;text-align:center}
+nav.menu a:hover{background:var(--card2);color:var(--ink)}
+nav.menu a.on{background:var(--acc-soft);color:var(--acc);font-weight:500}
+.sfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.status{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.status i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.theme{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-size:15px}
+.theme:hover{border-color:var(--acc);color:var(--acc)}
 
-.hero-main{display:grid;grid-template-columns:1fr 640px 1fr;align-items:end;margin-top:30px}
-.side-l{text-align:left;align-self:center;padding-bottom:60px}
-.side-r{text-align:right;align-self:center;padding-bottom:60px;justify-self:end;max-width:300px}
-.side-l .t{font-size:14px;color:var(--mut);margin-bottom:12px}
-.soc{display:flex;gap:10px}
-.soc a{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;transition:.2s}
-.soc a:hover{background:var(--acc);color:#1B1B1B;transform:translateY(-3px)}
-.stat{margin-top:44px}
-.stat b{font-size:42px;font-weight:600;color:var(--acc);display:block;line-height:1}
-.stat span{font-size:14px;color:var(--mut)}
-.avs{display:flex;margin-bottom:10px}
-.avs i{width:38px;height:38px;border-radius:50%;border:2px solid var(--bg);margin-right:-10px}
-.q{font-size:44px;color:var(--acc);line-height:.6;font-family:Georgia,serif}
-.side-r p{font-size:16px;color:var(--soft);margin-top:6px;line-height:1.55}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:26px}
-.chip{border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;border:1.5px solid var(--ink);background:var(--chip);display:inline-block}
-.chip.o{background:var(--acc);border-color:var(--acc);color:#1B1B1B}
-.chip.d{background:var(--ink);color:var(--bg)}
+/* mobile top bar */
+.topbar{display:none}
 
-.stage{position:relative;width:100%;aspect-ratio:640/480}
-.semi{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:90.6%;aspect-ratio:2/1;border-radius:999px 999px 0 0;background:var(--acc)}
-.ring{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:103%;aspect-ratio:2/1;border-radius:999px 999px 0 0;border:1.5px dashed var(--ring);border-bottom:0}
-.me{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
-.float{position:absolute;background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;box-shadow:var(--shadow);white-space:nowrap;animation:bob 4s ease-in-out infinite;z-index:2}
-.f1{left:-4%;top:48%}.f2{right:-6%;top:74%}
-.float.dk{background:var(--ink);color:var(--bg);animation-delay:-2s}
+/* ---------- MAIN ---------- */
+main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;scroll-margin-top:22px}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:6px 14px}
+.lbl i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h3.title{font-size:clamp(26px,3vw,36px);font-weight:600;margin:14px 0 24px;letter-spacing:-.01em}
+h3.title span{color:var(--acc)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;align-items:end;min-height:500px;padding:0 0 0 40px;
+  background:radial-gradient(circle at 78% 60%,var(--glow) 0%,transparent 55%),var(--panel)}
+.hero .txt{padding:44px 0 44px}
+.hero .hi{font-size:14px;color:var(--mut)}
+.hero h1{font-size:clamp(44px,6vw,82px);line-height:1;font-weight:700;letter-spacing:-.03em;margin:10px 0 14px}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero .role{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hero .role span{font-size:12px;color:var(--soft);background:var(--card2);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .cta .btn{padding:14px 22px;font-size:14px}
+.hero .pic{position:relative;align-self:end;justify-self:center;height:450px;margin-top:40px}
+.hero .pic img{height:100%;width:auto;max-width:none;position:relative;z-index:1}
+.hero .pic:before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--acc-soft),transparent 70%);border:1px dashed var(--line2)}
+.badge{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;font-size:12px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;white-space:nowrap;animation:bob 4s ease-in-out infinite}
+.badge b{color:var(--acc)}
+.b1{left:-30px;top:120px}.b2{right:-10px;top:230px;animation-delay:-2s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-.cta{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px;display:flex;gap:6px;z-index:3;white-space:nowrap}
-.cta a{padding:13px 28px;border-radius:999px;font-weight:500;font-size:16px;transition:.2s}
-.cta .a{background:var(--acc);color:#1B1B1B}
-.cta .b{color:#fff}
-.cta .b:hover{background:rgba(0,0,0,.25)}
 
-/* ---------- Z SECTIONS ---------- */
-section{padding:100px 0 0;scroll-margin-top:90px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.row + .row{margin-top:90px}
-.lbl{color:var(--acc);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
-h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:8px 0 16px;font-weight:600;letter-spacing:-.02em}
-h2 span{color:var(--acc)}
-.p{color:var(--soft);font-size:17px;line-height:1.7}
-.card{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
-.tl{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
-.tl:last-child{border:0}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--line);margin-top:7px;flex-shrink:0}
-.tl.now .dot{background:var(--acc);box-shadow:0 0 0 5px var(--acc-soft)}
-.tl b{font-size:17px;display:block}
-.tl span{font-size:13px;color:var(--mut)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
-.fact{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
-.fact b{font-size:26px;color:var(--acc);display:block}
-.fact span{font-size:13px;color:var(--mut)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:.2s}
+.tool:hover{border-color:var(--line2);transform:translateY(-3px)}
+.tool .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+.tool b{font-size:15px;display:block}
+.tool span{font-size:12px;color:var(--mut)}
+.tool em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
 
-.proj{border-radius:28px;min-height:320px;position:relative;overflow:hidden;display:grid;place-items:center;padding:30px}
-.win{width:78%;background:#fff;color:#1B1B1B;border-radius:16px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.dots{display:flex;gap:6px;margin-bottom:12px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}
-.dots i:first-child{background:#F28C28}
-.bar{height:9px;background:#eee;border-radius:5px;margin-bottom:8px}
-.tags{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
-.more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;border-bottom:2px solid var(--acc);padding-bottom:3px}
-.board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:70%}
-.board i{aspect-ratio:1;border-radius:8px;background:#2a2a2a;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:15px}
-.board i.o{background:#F28C28;color:#1B1B1B}
-.board i.c{background:#F6F1E8;color:#1B1B1B}
-.studio{background:#07090B;color:#EDEFEA}
-.studio .zl{font-family:Impact,'Anton',sans-serif;font-size:58px;letter-spacing:.06em;line-height:1}
-.studio .zl i{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#3BF0A6;color:#06120C;font-style:normal;margin-right:12px;vertical-align:middle;font-size:36px}
-.studio small{display:block;margin-top:14px;color:#8A928C;letter-spacing:.2em;font-size:12px;text-align:center}
+/* about */
+.bio{font-size:clamp(18px,2vw,24px);line-height:1.55;font-weight:500;max-width:880px}
+.bio span{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stat b{font-size:38px;font-weight:600;display:block;line-height:1;color:var(--ink)}
+.stat b sup{font-size:20px;color:var(--acc)}
+.stat span{font-size:13px;color:var(--mut);display:block;margin-top:8px}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.sk{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
-.sk .ic{width:44px;height:44px;border-radius:12px;background:var(--acc-soft);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
-.sk b{display:block;font-size:16px}
-.sk span{font-size:13px;color:var(--mut);line-height:1.55;display:block;margin-top:4px}
-.hob{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+/* experience */
+.tl{display:grid;gap:12px}
+.job{display:grid;grid-template-columns:170px 1fr auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.job .yr{font-size:13px;color:var(--mut)}
+.job b{font-size:16px;display:block}
+.job span{font-size:13px;color:var(--mut)}
+.job em{font-style:normal;font-size:11px;border-radius:999px;padding:5px 12px;border:1px solid var(--line2);color:var(--mut)}
+.job.now{border-color:var(--acc);background:linear-gradient(90deg,var(--acc-soft),var(--card) 60%)}
+.job.now em{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+
+/* projects */
+.projs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.pj:hover{transform:translateY(-4px);border-color:var(--line2)}
+.pj .vis{height:230px;display:grid;place-items:center;position:relative}
+.pj .in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pj .k{font-size:11px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.pj h4{font-size:22px;font-weight:600}
+.pj p{font-size:14px;color:var(--soft);line-height:1.65}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--mut)}
+.pj .acts{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.win{width:76%;background:#fff;color:#1B1B1B;border-radius:14px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}.dots i:first-child{background:#FF6B6B}
+.bar{height:9px;background:#EEF1F4;border-radius:5px;margin-bottom:8px}
+.zl{font-family:Impact,'Arial Black',sans-serif;font-size:46px;letter-spacing:.06em;color:#EDEFEA;display:flex;align-items:center;gap:12px}
+.zl i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#3BF0A6;color:#06120C;font-style:normal;font-size:32px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.sv .ic{width:46px;height:46px;border-radius:12px;background:var(--acc-soft);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.sv b{font-size:16px;display:block}
+.sv span{font-size:13px;color:var(--mut);line-height:1.6;display:block;margin-top:6px}
+.hob{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hob span{font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 
 /* contact */
-.contact{background:var(--ink);color:var(--bg);border-radius:36px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
-.contact h2{color:var(--bg)}
-.contact .p{color:var(--bg);opacity:.75}
-.cl a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 18px;margin-bottom:12px;transition:.2s}
-[data-theme="dark"] .cl a{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;background:radial-gradient(circle at 0% 0%,var(--acc-soft),transparent 50%),var(--panel)}
+.contact p{color:var(--soft);font-size:15px;line-height:1.7}
+.cl a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;transition:.2s}
 .cl a:hover{border-color:var(--acc);transform:translateX(4px)}
-.cl i{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#1B1B1B;display:grid;place-items:center;font-style:normal;font-weight:700;flex-shrink:0}
-.cl b{display:block;font-size:15px}
-.cl span{font-size:13px;opacity:.7;word-break:break-all}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:40px 0 50px;color:var(--mut);font-size:14px}
+.cl i{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-weight:700;flex-shrink:0}
+.cl b{display:block;font-size:14px}
+.cl span{font-size:12px;color:var(--mut);word-break:break-all}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:13px;padding:6px 10px 10px}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
-
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;transition:.35s;z-index:99}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;transition:.35s;z-index:99}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 /* ---------- RESPONSIVE ---------- */
-@media (max-width:1100px){
-  .links a{padding:9px 12px}
-  .hero-main{grid-template-columns:1fr 520px 1fr}
-  .spin{right:40px;width:100px;height:100px}
-  .spin b{width:38px;height:38px}
+@media (max-width:1200px){
+  .tools{grid-template-columns:1fr 1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
 }
 @media (max-width:1024px){
-  .wrap{padding:0 28px}
-  .links,.talk{display:none}
-  .menu{display:grid}
-  .mobile{left:28px;right:28px}
-  .hero-main{grid-template-columns:1fr 1fr;grid-template-areas:"st st" "l r";row-gap:40px}
-  .stage{grid-area:st;max-width:600px;margin:0 auto}
-  .side-l{grid-area:l;padding-bottom:0}
-  .side-r{grid-area:r;padding-bottom:0}
-  .spin{display:none}
-  .row{gap:40px}
-  .contact{padding:44px}
+  .app{grid-template-columns:1fr;padding:14px;gap:16px}
+  .topbar{display:flex;position:sticky;top:10px;z-index:50;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+  .topbar .me{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  .topbar .me img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#1B2533}
+  .topbar .r{display:flex;gap:8px}
+  aside{position:fixed;top:0;left:0;bottom:0;height:auto;width:290px;border-radius:0 22px 22px 0;z-index:70;transform:translateX(-105%);transition:transform .3s}
+  aside.open{transform:none}
+  .shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+  .shade.on{opacity:1;pointer-events:auto}
+  .hero{grid-template-columns:1fr;padding:0 26px;text-align:left}
+  .hero .txt{padding:34px 0 10px}
+  .hero .pic{height:360px}
+  .b1{left:-20px;top:55%}.b2{right:-20px;top:75%}
+  .hero .pic:before{width:300px;height:300px}
+  .panel{padding:26px}
+  .projs,.contact{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr auto}
+  .job .yr{grid-column:1/-1}
 }
-@media (max-width:760px){
-  .wrap{padding:0 18px}
-  .mobile{left:18px;right:18px}
-  .hero{padding-top:30px}
-  .hero-main{grid-template-columns:1fr;grid-template-areas:"st" "l" "r";row-gap:34px}
-  .side-l,.side-r{text-align:center;justify-self:center;max-width:none}
-  .soc,.avs{justify-content:center}
-  .chips{justify-content:center}
-  .q{display:none}
-  .cta a{padding:11px 20px;font-size:14px}
-  .float{font-size:13px;padding:8px 14px}
-  .f1{left:0;top:34%}.f2{right:0;top:54%}
-  .badge{font-size:11.5px;padding:6px 12px 6px 6px}
-  .row,.contact{grid-template-columns:1fr}
-  .row .vis{order:-1}
-  section{padding-top:80px}
-  .row + .row{margin-top:70px}
-  .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .fact{padding:14px}
-  .fact b{font-size:20px}
-  .skills{grid-template-columns:1fr}
-  .contact{padding:32px 22px;border-radius:28px}
-  .proj{min-height:260px}
-  .studio .zl{font-size:40px}
-  .studio .zl i{width:44px;height:44px;font-size:26px}
-}
-@media (max-width:400px){
-  nav{padding:8px 8px 8px 14px}
-  .logo{font-size:15px}
-  .badge{font-size:11px}
-  .cta a{padding:10px 16px;font-size:13px}
-  .facts{grid-template-columns:1fr}
+@media (max-width:600px){
+  .panel{padding:20px;border-radius:20px}
+  .hero{padding:0 20px}
+  .hero .pic{height:300px}
+  .hero .pic:before{width:240px;height:240px}
+  .b1{left:-10px;top:58%}.b2{right:-10px;top:76%}
+  .tools,.svc,.stats{grid-template-columns:1fr}
+  .tool em{display:none}
+  .stat b{font-size:32px}
+  .pj .vis{height:190px}
+  .zl{font-size:34px}.zl i{width:40px;height:40px;font-size:24px}
 }
 </style>
 </head>
 <body>
+<div class="shade" id="shade"></div>
 
-<header class="wrap">
-  <nav>
-    <a href="#home" class="logo"><i>EJ</i>Eric Jan</a>
-    <div class="links">
-      <a href="#home" class="on">Home</a>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <div class="act">
-      <button class="icbtn" id="theme" aria-label="Toggle dark mode">☾</button>
-      <a href="#contact" class="talk">Let's Talk</a>
-      <button class="icbtn menu" id="menu" aria-label="Open menu">☰</button>
-    </div>
-  </nav>
-  <div class="mobile" id="mobile">
-    <a href="#home" class="on">Home</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+<div class="app">
+  <!-- mobile top bar -->
+  <div class="topbar">
+    <a href="#home" class="me"><img src="img/eric-face.png" alt="">Eric Jan</a>
+    <div class="r"><button class="theme" data-theme-btn aria-label="Toggle theme">☀</button><button class="theme" id="burger" aria-label="Open menu">☰</button></div>
   </div>
-</header>
 
-<main>
-<div class="wrap">
-  <!-- HERO -->
-  <section class="hero" id="home" style="padding-top:40px">
-    <div class="badge"><b>★</b>Freelance Support Agent · Web &amp; Game Developer</div>
-    <h1>I'm <span>Eric Jan</span> <em>✦</em></h1>
-    <p class="sub">BSIT Student based in the Philippines</p>
-
-    <a href="#contact" class="spin" aria-label="Open for work">
-      <svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text font-size="11" font-family="Poppins" letter-spacing="3.2"><textPath href="#c">OPEN FOR WORK • OPEN FOR WORK •</textPath></text></svg>
-      <b>↗</b>
-    </a>
-
-    <div class="hero-main">
-      <div class="side-l">
-        <div class="t">Follow me on</div>
-        <div class="soc">
-          <a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-          <a href="#" aria-label="GitHub">gh</a>
-          <a href="#" aria-label="itch.io">it</a>
-          <a href="mailto:ericjanalegado98@gmail.com" aria-label="Email">@</a>
-        </div>
-        <div class="stat">
-          <div class="avs"><i style="background:#F28C28"></i><i style="background:#1B1B1B"></i><i style="background:#D9CFBF"></i></div>
-          <b>5+</b><span>Years of work experience</span>
-        </div>
+  <!-- ========== SIDEBAR ========== -->
+  <aside id="aside">
+    <div class="prof">
+      <div class="ava"><img src="img/eric-face.png" alt="Eric Jan Alegado"></div>
+      <small>Web &amp; Game Developer</small>
+      <h2>Eric Jan Alegado</h2>
+      <div class="soc">
+        <a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="#" aria-label="GitHub">gh</a>
+        <a href="#" aria-label="itch.io">it</a>
+        <a href="mailto:ericjanalegado98@gmail.com" aria-label="Email">@</a>
       </div>
-
-      <div class="stage">
-        <div class="ring"></div>
-        <div class="semi"></div>
-        <img class="me" src="img/eric.png" alt="Eric Jan Alegado">
-        <div class="float f1">Web Dev</div>
-        <div class="float dk f2">Game Dev 🎮</div>
-        <div class="cta"><a href="#projects" class="a">Projects ↗</a><a href="#contact" class="b">Hire Me</a></div>
-      </div>
-
-      <div class="side-r">
-        <div class="q">“</div>
-        <p>Hardworking IT student who builds web systems and browser games, and helps customers every day.</p>
-        <div class="chips">
-          <span class="chip o">HTML / CSS</span><span class="chip">JavaScript</span>
-          <span class="chip d">PHP &amp; MySQL</span><span class="chip">Firebase</span>
-          <span class="chip o">Customer Support</span>
-        </div>
-      </div>
+      <div class="pbtn"><a href="#contact" class="btn">Hire Me</a><a href="#contact" class="btn ghost">Contact</a></div>
     </div>
-  </section>
+    <nav class="menu" id="menu">
+      <a href="#home" class="on"><i>⌂</i>Home</a>
+      <a href="#about"><i>☺</i>About Me</a>
+      <a href="#experience"><i>◷</i>Experience</a>
+      <a href="#projects"><i>◫</i>Projects</a>
+      <a href="#services"><i>✦</i>What I Do</a>
+      <a href="#contact"><i>✉</i>Contact</a>
+    </nav>
+    <div class="sfoot">
+      <span class="status"><i></i>Open for work</span>
+      <button class="theme" data-theme-btn aria-label="Toggle theme">☀</button>
+    </div>
+  </aside>
 
-  <!-- ABOUT (Z: text left, card right) -->
-  <section id="about">
-    <div class="row rv">
-      <div>
-        <div class="lbl">About me</div>
-        <h2>Turning ideas into <span>working</span> websites &amp; games</h2>
-        <p class="p">I'm a 4th year BSIT student and a freelance support agent for clients in Europe. I build web systems like my capstone for Nine Medical Laboratory, and browser games under my own studio, Zephalon.</p>
-        <div class="facts">
-          <div class="fact"><b>4th</b><span>Year BSIT</span></div>
-          <div class="fact"><b>4</b><span>Projects built</span></div>
-          <div class="fact"><b>🚗</b><span>Licensed driver</span></div>
+  <!-- ========== MAIN ========== -->
+  <main>
+    <section class="panel hero" id="home">
+      <div class="txt">
+        <div class="hi">Hey there, I'm</div>
+        <h1>Eric Jan <span>Alegado</span></h1>
+        <div class="role"><span>4th Year BSIT Student</span><span>Freelance Support Agent</span><span>Web &amp; Game Developer</span></div>
+        <div class="cta"><a href="#contact" class="btn">Hire Me ↗</a><a href="#projects" class="btn ghost">See my projects</a></div>
+      </div>
+      <div class="pic">
+        <img src="img/eric.png" alt="Eric Jan Alegado">
+        <div class="badge b1">💻 <b>Web</b> Developer</div>
+        <div class="badge b2">🎮 <b>Game</b> Developer</div>
+      </div>
+    </section>
+
+    <section class="panel rv">
+      <span class="lbl"><i></i>Tools I use</span>
+      <h3 class="title">My <span>tech stack</span></h3>
+      <div class="tools">
+        <div class="tool"><div class="lg" style="background:#E44D26;color:#fff">H5</div><div><b>HTML &amp; CSS</b><span>Layouts &amp; UI</span></div><em>Daily</em></div>
+        <div class="tool"><div class="lg" style="background:#F7DF1E;color:#222">JS</div><div><b>JavaScript</b><span>Web &amp; games</span></div><em>Daily</em></div>
+        <div class="tool"><div class="lg" style="background:#777BB3;color:#fff">PHP</div><div><b>PHP &amp; MySQL</b><span>Web systems</span></div><em>Capstone</em></div>
+        <div class="tool"><div class="lg" style="background:#FFCA28;color:#222">🔥</div><div><b>Firebase</b><span>Login &amp; online data</span></div><em>Games</em></div>
+        <div class="tool"><div class="lg" style="background:#1E293B;color:#3DDCFF">▦</div><div><b>HTML5 Canvas</b><span>2D browser games</span></div><em>Games</em></div>
+        <div class="tool"><div class="lg" style="background:#24292F;color:#fff">GH</div><div><b>GitHub</b><span>Code &amp; hosting</span></div><em>Daily</em></div>
+      </div>
+    </section>
+
+    <section class="panel rv" id="about">
+      <span class="lbl"><i></i>About me</span>
+      <p class="bio" style="margin-top:18px">IT student who builds web systems and browser games, <span>and a freelance support agent who helps clients in Europe every day. I like turning ideas into things people can actually use and play.</span></p>
+      <div class="stats">
+        <div class="stat"><b>5<sup>+</sup></b><span>Years of work experience</span></div>
+        <div class="stat"><b>2<sup>+</sup></b><span>Games you can play now</span></div>
+        <div class="stat"><b>1</b><span>Live web system (capstone)</span></div>
+        <div class="stat"><b>4<sup>th</sup></b><span>Year BSIT</span></div>
+      </div>
+    </section>
+
+    <section class="panel rv" id="experience">
+      <span class="lbl"><i></i>Experience</span>
+      <h3 class="title">Where I've <span>worked</span></h3>
+      <div class="tl">
+        <div class="job now"><span class="yr">Aug 2026 – Present</span><div><b>Freelance Support Agent</b><span>Europe-based clients</span></div><em>Now</em></div>
+        <div class="job"><span class="yr">2021 – 2023</span><div><b>Data Encoder</b><span>Government office</span></div><em>2 yrs</em></div>
+        <div class="job"><span class="yr">2020</span><div><b>Store Staff</b><span>7-Eleven</span></div><em>Retail</em></div>
+        <div class="job"><span class="yr">2019 – 2020</span><div><b>Store Staff</b><span>Prince Town Hypermarket</span></div><em>Retail</em></div>
+      </div>
+    </section>
+
+    <section class="panel rv" id="projects">
+      <span class="lbl"><i></i>Projects</span>
+      <h3 class="title">Things I've <span>built</span></h3>
+      <div class="projs">
+        <div class="pj">
+          <div class="vis" style="background:linear-gradient(135deg,#0F3B57,#0A1A2A)">
+            <div class="win">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <div style="font-weight:600;margin-bottom:10px">🧪 Nine Medical Laboratory</div>
+              <div class="bar" style="width:85%"></div><div class="bar" style="width:60%;margin-bottom:14px"></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><i style="height:40px;border-radius:10px;background:#3DDCFF"></i><i style="height:40px;border-radius:10px;background:#EEF1F4"></i><i style="height:40px;border-radius:10px;background:#EEF1F4"></i></div>
+            </div>
+          </div>
+          <div class="in">
+            <div class="k">Capstone · Web system</div>
+            <h4>Nine Medical Laboratory</h4>
+            <p>A web-based appointment and laboratory result management system. Patients book appointments online, and lab staff manage schedules and release results in one place.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div>
+            <div class="acts"><a class="btn" href="https://nine-medical-lab.vercel.app/" target="_blank" rel="noopener">View live ↗</a></div>
+          </div>
+        </div>
+        <div class="pj">
+          <div class="vis" style="background:radial-gradient(circle at 50% 60%,#0E2A22,#07090B 70%)">
+            <div class="zl"><i>Z</i>ZEPHALON</div>
+          </div>
+          <div class="in">
+            <div class="k">My game studio</div>
+            <h4>Zephalon Studio</h4>
+            <p>My indie studio for browser games. Maple Acres is an online farming RPG, and ZoneBreak is a zombie shooter with story, defense and battle royale modes. Both are playable.</p>
+            <div class="tags"><span>JavaScript</span><span>Canvas</span><span>Firebase</span></div>
+            <div class="acts"><a class="btn" href="zephalon-studio.html">Visit the studio ↗</a></div>
+          </div>
         </div>
       </div>
-      <div class="vis">
-        <div class="skills">
-          <div class="sk"><div class="ic">💻</div><b>Web Development</b><span>HTML, CSS, JavaScript, PHP and MySQL.</span></div>
-          <div class="sk"><div class="ic">🎮</div><b>Game Development</b><span>Browser games with canvas and Firebase.</span></div>
-          <div class="sk"><div class="ic">🎧</div><b>Customer Support</b><span>Helping European clients by chat and email.</span></div>
-          <div class="sk"><div class="ic">⌨️</div><b>Data Encoding</b><span>Fast and accurate records handling.</span></div>
-        </div>
-        <div class="hob"><span class="chip">🎮 Gaming</span><span class="chip">🍜 Eating</span><span class="chip">🚗 Driving</span></div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERIENCE (Z: card left, text right) -->
-  <section id="experience">
-    <div class="row rv">
-      <div class="card vis">
-        <div class="tl now"><i class="dot"></i><div><b>Freelance Support Agent</b><span>Europe-based clients · Aug 2026 – Present</span></div></div>
-        <div class="tl"><i class="dot"></i><div><b>Data Encoder</b><span>Government office · 2021 – 2023</span></div></div>
-        <div class="tl"><i class="dot"></i><div><b>Store Staff</b><span>7-Eleven · 2020</span></div></div>
-        <div class="tl"><i class="dot"></i><div><b>Store Staff</b><span>Prince Town Hypermarket · 2019 – 2020</span></div></div>
+    <section class="panel rv" id="services">
+      <span class="lbl"><i></i>What I do</span>
+      <h3 class="title">How I can <span>help</span></h3>
+      <div class="svc">
+        <div class="sv"><div class="ic">💻</div><b>Web Development</b><span>Websites and web systems with HTML, CSS, JavaScript, PHP and MySQL.</span></div>
+        <div class="sv"><div class="ic">🎮</div><b>Game Development</b><span>Browser games with HTML5 Canvas and Firebase, playable on any device.</span></div>
+        <div class="sv"><div class="ic">🎧</div><b>Customer Support</b><span>Friendly and fast support by chat and email for international clients.</span></div>
+        <div class="sv"><div class="ic">⌨️</div><b>Data Encoding</b><span>Careful and accurate records handling from government work.</span></div>
       </div>
-      <div>
-        <div class="lbl">Experience</div>
-        <h2>Five years of <span>real work</span></h2>
-        <p class="p">From retail counters to government records to supporting clients abroad, every job taught me to be patient, careful and quick. I bring the same habits into every system and game I build.</p>
-        <a href="#contact" class="more">Work with me →</a>
-      </div>
-    </div>
-  </section>
+      <div class="hob"><span>🎮 Gaming</span><span>🍜 Eating</span><span>🚗 Licensed driver</span></div>
+    </section>
 
-  <!-- PROJECTS (Z rows) -->
-  <section id="projects">
-    <div class="row rv">
+    <section class="panel contact rv" id="contact">
       <div>
-        <div class="lbl">01 · Capstone project</div>
-        <h2>Nine Medical <span>Laboratory</span></h2>
-        <p class="p">A web-based appointment and laboratory result management system. Patients book appointments online, and lab staff manage schedules and release results in one place.</p>
-        <div class="tags"><span class="chip">PHP</span><span class="chip d">MySQL</span><span class="chip">JavaScript</span></div>
-      </div>
-      <div class="proj vis" style="background:#1B1B1B">
-        <div class="win">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div style="font-weight:600;margin-bottom:10px">🧪 Lab Results</div>
-          <div class="bar" style="width:85%"></div><div class="bar" style="width:60%;margin-bottom:14px"></div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><i style="height:42px;border-radius:10px;background:#F28C28"></i><i style="height:42px;border-radius:10px;background:#f1ebe0"></i><i style="height:42px;border-radius:10px;background:#f1ebe0"></i></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="row rv">
-      <div class="proj vis" style="background:var(--acc)">
-        <div class="board">
-          <i>T</i><i class="c">I</i><i>L</i><i class="o">E</i><i>$</i>
-          <i class="c">W</i><i class="o">O</i><i>R</i><i class="c">D</i><i>S</i>
-          <i class="o">★</i><i>B</i><i class="c">U</i><i>Y</i><i class="o">+</i>
-        </div>
-      </div>
-      <div>
-        <div class="lbl">02 · Client project</div>
-        <h2>Tile <span>Tycoon</span></h2>
-        <p class="p">A word-building property board game for the web, made for a client. Players form words to earn money and buy properties on the board.</p>
-        <div class="tags"><span class="chip">HTML / CSS</span><span class="chip d">JavaScript</span></div>
-      </div>
-    </div>
-
-    <div class="row rv">
-      <div>
-        <div class="lbl">03 · My game studio</div>
-        <h2>Zephalon <span>Studio</span></h2>
-        <p class="p">My indie studio for browser games. Maple Acres, an online farming RPG, and ZoneBreak, a zombie shooter with story, defense and battle royale modes, are both playable. More games are on the way.</p>
-        <div class="tags"><span class="chip">JavaScript</span><span class="chip d">Canvas</span><span class="chip o">Firebase</span></div>
-        <a href="zephalon-studio.html" class="more">Visit the studio →</a>
-      </div>
-      <a href="zephalon-studio.html" class="proj studio vis">
-        <div><div class="zl"><i>Z</i>ZEPHALON</div><small>INDIE GAMES FROM THE PHILIPPINES</small></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact rv">
-      <div>
-        <div class="lbl">Contact</div>
-        <h2>Let's build <span>something</span> together</h2>
-        <p class="p">Need a website, a web system or a browser game? Or a reliable support agent? Send me a message and I'll reply as soon as I can.</p>
+        <span class="lbl"><i></i>Contact</span>
+        <h3 class="title">Let's work <span>together</span></h3>
+        <p>Need a website, a web system or a browser game? Or a reliable support agent? Send me a message and I'll reply as soon as I can.</p>
       </div>
       <div class="cl">
         <a href="mailto:ericjanalegado98@gmail.com" id="mail"><i>@</i><div><b>Email</b><span>ericjanalegado98@gmail.com</span></div></a>
         <a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener"><i>f</i><div><b>Facebook</b><span>facebook.com/EricJanAlegado98</span></div></a>
         <a href="zephalon-studio.html"><i>Z</i><div><b>Zephalon Studio</b><span>Play my games</span></div></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <span>© <span id="yr">2026</span> Eric Jan Alegado</span>
-    <span>Made with ☕ in the Philippines</span>
-  </footer>
+    <footer><span>© <span id="yr">2026</span> Eric Jan Alegado</span><span>Made in the Philippines 🇵🇭</span></footer>
+  </main>
 </div>
-</main>
 
 <div class="toast" id="toast">Email copied!</div>
 
 <script>
 (function(){
-  var root=document.documentElement, themeBtn=document.getElementById('theme');
-  function setIcon(){themeBtn.textContent=root.getAttribute('data-theme')==='dark'?'☀':'☾';}
-  setIcon();
-  themeBtn.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('ej-theme',next);}catch(e){}
-    setIcon();
-  });
+  var root=document.documentElement;
+  function $(id){return document.getElementById(id);}
 
-  // mobile menu
-  var menu=document.getElementById('menu'), mob=document.getElementById('mobile');
-  menu.addEventListener('click',function(){mob.classList.toggle('open');menu.textContent=mob.classList.contains('open')?'✕':'☰';});
-  mob.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mob.classList.remove('open');menu.textContent='☰';});});
+  // theme (dark default)
+  var themeBtns=document.querySelectorAll('[data-theme-btn]');
+  function setIcons(){var light=root.getAttribute('data-theme')==='light';themeBtns.forEach(function(b){b.textContent=light?'☾':'☀';});}
+  themeBtns.forEach(function(b){b.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);try{localStorage.setItem('ej-theme',next);}catch(e){}setIcons();
+  });});
+  setIcons();
 
-  // active link on scroll
-  var ids=['home','about','experience','projects','contact'];
-  var links=document.querySelectorAll('.links a, .mobile a');
+  // mobile sidebar
+  var aside=$('aside'), shade=$('shade');
+  function closeSide(){aside.classList.remove('open');shade.classList.remove('on');}
+  $('burger').addEventListener('click',function(){aside.classList.add('open');shade.classList.add('on');});
+  shade.addEventListener('click',closeSide);
+  aside.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',closeSide);});
+
+  // active menu on scroll
+  var ids=['home','about','experience','projects','services','contact'];
+  var links=document.querySelectorAll('#menu a');
   function onScroll(){
     var cur='home';
-    ids.forEach(function(id){var el=document.getElementById(id);if(el.getBoundingClientRect().top<160)cur=id;});
+    ids.forEach(function(id){var el=$(id);if(el.getBoundingClientRect().top<200)cur=id;});
     if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur='contact';
     links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur);});
   }
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // reveal on scroll
+  // reveal
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
     rv.forEach(function(el){io.observe(el);});
   }else{rv.forEach(function(el){el.classList.add('in');});}
 
-  // copy email on click (still opens mail app)
-  var toast=document.getElementById('toast');
-  document.getElementById('mail').addEventListener('click',function(){
+  // copy email
+  var toast=$('toast');
+  $('mail').addEventListener('click',function(){
     if(navigator.clipboard){navigator.clipboard.writeText('ericjanalegado98@gmail.com').then(function(){
       toast.classList.add('show');setTimeout(function(){toast.classList.remove('show');},1800);
     }).catch(function(){});}
   });
 
-  document.getElementById('yr').textContent=new Date().getFullYear();
+  $('yr').textContent=new Date().getFullYear();
 })();
 </script>
 </body>

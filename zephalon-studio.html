@@ -157,6 +157,20 @@ aside{background:var(--side);border-right:1px solid #1A1F28}
 .bo p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
 .bo button{background:none;border:0;margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);padding:8px 0}
 .bo button:hover{text-decoration:underline}
+.lootH{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:34px 0 14px}.lootH p{font-size:14px;color:var(--soft);margin:0}.lootH b{color:var(--ink)}
+.loot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden}
+.lw:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 50%,var(--glow),transparent 55%);opacity:.35;pointer-events:none}
+.lw .wi{width:96px;height:120px;flex:none;display:grid;place-items:center;position:relative}
+.lw .wi img{max-width:100%;max-height:100%;image-rendering:pixelated;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .3s}
+.lw:hover .wi img{transform:rotate(-8deg) scale(1.06)}
+.lw .wt{position:relative;display:flex;flex-direction:column;gap:8px}
+.lw em{font-style:normal;font-size:10px;letter-spacing:.1em;color:#9CC8FF;font-weight:600}
+.lw b{font-size:17px}
+.lw .lst{display:flex;flex-wrap:wrap;gap:6px}
+.lw .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line);color:var(--ink)}
+@media(max-width:1100px){.loot{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.loot{grid-template-columns:1fr}}
 .upd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .u{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .u small{font-size:11px;color:var(--acc);letter-spacing:.12em}
@@ -324,6 +338,8 @@ footer a:hover{color:var(--acc)}
     <div class="h2 an">Hunt the <span class="out">bosses</span></div>
     <p class="bsub">Go on a boss hunt to win <b>rare weapons and items</b> you cannot get anywhere else. Start with the Cyclops for coal, then take on the Orc and the Skeleton King for the rare drops.</p>
     <div class="bosses" id="bossList"></div>
+    <div class="lootH"><div class="k" style="margin:0">RARE LOOT</div><p>Drops from the <b>Orc</b> and the <b>Skeleton King</b>. Every weapon hits for 10 damage and gives a bonus stat.</p></div>
+    <div class="loot" id="lootList"></div>
   </section>
 
   <section class="s2 rv" id="updates">
@@ -470,6 +486,12 @@ footer a:hover{color:var(--acc)}
   ];
   var LVC={COMMON:'#9FE3B8',RARE:'#9CC8FF',LEGENDARY:'#FFC46B'};
   $('bossList').innerHTML=BOSSES.map(function(b,i){return '<div class="bo"><div class="pic"><em style="color:'+LVC[b.lv]+'">'+b.lv+'</em><img src="img/bosses/'+b.img+'.gif" alt="'+b.n+'" loading="lazy"></div><div class="bi"><b>'+b.n+'</b><div class="row"><span>📍 '+b.where+'</span><span>⏱ '+b.when+'</span><span>'+b.loot+'</span></div><p>'+b.d+'</p><button data-a="'+b.area+'">See on map →</button></div></div>';}).join('');
+  var LOOT=[
+    {img:'void-blade',n:'Void Blade',glow:'#8B6CF0',bonus:'💧 +50 MP',bc:'#9CC8FF'},
+    {img:'crimson-fang',n:'Crimson Fang',glow:'#D9454A',bonus:'❤️ +100 HP',bc:'#FF8A8A'},
+    {img:'emerald-blade',n:'Emerald Blade',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
+  ];
+  $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/loot/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
   $('bossList').querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){openArea(+btn.dataset.a);document.getElementById('world').scrollIntoView({behavior:'smooth'});});});
 
   /* ---------- ZONEBREAK STEPS ---------- */

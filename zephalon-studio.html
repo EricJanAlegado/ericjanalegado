@@ -169,8 +169,26 @@ aside{background:var(--side);border-right:1px solid #1A1F28}
 .lw b{font-size:17px}
 .lw .lst{display:flex;flex-wrap:wrap;gap:6px}
 .lw .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line);color:var(--ink)}
-@media(max-width:1100px){.loot{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.loot{grid-template-columns:1fr}}
+.raid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:linear-gradient(120deg,#1E1230,#121722 60%);border:1px solid #3A2656;border-radius:20px;overflow:hidden}
+.raid .rp{min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(124,58,237,.32),transparent 65%);padding:20px}
+.raid .rp img{max-width:90%;max-height:240px;image-rendering:pixelated}
+.raid .rt{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.raid em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#FF8A8A;font-weight:700}
+.raid b{font-size:26px;line-height:1.1}.raid p{font-size:14px;color:var(--soft);line-height:1.65;margin:0}
+.raid .lst{display:flex;flex-wrap:wrap;gap:6px}.raid .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line)}
+.spon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sp .pic{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,#2A2416,#0A0D12 75%);padding:14px}
+.sp .pic img{max-width:88%;max-height:160px;image-rendering:pixelated}
+.sp .si{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.sp em{font-style:normal;font-size:10px;letter-spacing:.1em;color:#FFC46B;font-weight:700}
+.sp b{font-size:17px}
+.sp .by{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;color:var(--soft);background:#141A22;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sp .by strong{color:var(--ink);font-weight:600}
+img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
+@media(max-width:600px){.loot,.spon{grid-template-columns:1fr}}
 .upd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .u{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .u small{font-size:11px;color:var(--acc);letter-spacing:.12em}
@@ -340,6 +358,10 @@ footer a:hover{color:var(--acc)}
     <div class="bosses" id="bossList"></div>
     <div class="lootH"><div class="k" style="margin:0">RARE LOOT</div><p>Drops from the <b>Orc</b> and the <b>Skeleton King</b>. Every weapon hits for 10 damage and gives a bonus stat.</p></div>
     <div class="loot" id="lootList"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#FF8A8A">BOSS RAID</div><p>The biggest fight in Maple Acres. You will need a full party.</p></div>
+    <div class="raid" id="raidCard"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#FFC46B">SPONSORED ITEMS</div><p>Special items made possible by our sponsors. Thank you for supporting the game!</p></div>
+    <div class="spon" id="sponList"></div>
   </section>
 
   <section class="s2 rv" id="updates">
@@ -492,6 +514,16 @@ footer a:hover{color:var(--acc)}
     {img:'jadewarden',n:'Jadewarden',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
   ];
   $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
+  $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
+  var SPON=[
+    {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},
+    {img:'frost-beast',n:'Frost Beast',by:'John Michael Hugo Baldo'},
+    {img:'crimson-moth',n:'Crimson Moth',by:'Pafnucio Emmanuel Jayme'}
+  ];
+  $('sponList').innerHTML=SPON.map(function(x){return '<div class="sp"><div class="pic"><img src="img/'+x.img+'.gif" alt="'+x.n+'" loading="lazy"></div><div class="si"><em>SPONSORED ITEM</em><b>'+x.n+'</b><div class="by"><span>💛 Sponsored by</span><strong>'+x.by+'</strong></div></div></div>';}).join('');
+  /* small protection: no right-click or drag on game art */
+  document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
   $('bossList').querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){openArea(+btn.dataset.a);document.getElementById('world').scrollIntoView({behavior:'smooth'});});});
 
   /* ---------- ZONEBREAK STEPS ---------- */

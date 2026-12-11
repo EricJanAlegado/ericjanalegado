@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zephalon Studio | Indie Browser Games</title>
+<meta name="description" content="Zephalon Studio - indie browser games from the Philippines. Play Maple Acres and ZoneBreak right in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090B10; --side:#0D1016; --card:#0F131A; --line:#1C222C; --line2:#263040;
+  --ink:#EDEFEA; --mut:#8A929E; --soft:#AEB5AF; --acc:#3BF0A6; --acc-ink:#06120C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Poppins',sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:var(--ink)}
+img{display:block;max-width:100%}
+.an{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:.92}
+.out{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+/* ---------- LAYOUT ---------- */
+.app{display:grid;grid-template-columns:270px 1fr}
+aside{background:var(--side);border-right:1px solid #1A1F28}
+.side{position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 26px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-style:normal;font-family:'Anton';font-size:21px}
+.logo span{font-size:23px;letter-spacing:.08em}
+.lbl{font-size:11px;letter-spacing:.16em;color:#5F6772;padding:16px 10px 10px}
+.lib{display:flex;flex-direction:column;gap:4px}
+.gi{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:1px solid transparent;background:none;color:inherit;text-align:left;width:100%;transition:.2s}
+.gi:hover{background:#121822}
+.gi.on{background:#16241F;border-color:#234536}
+.gi .th{width:44px;height:44px;border-radius:11px;background:#151A22;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+.gi .th img{width:100%;height:100%;object-fit:contain}
+.gi b{font-size:14px;font-weight:600;display:block;color:var(--ink)}
+.gi span{font-size:11px;color:#7A828E}
+.gi .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:auto;flex-shrink:0}
+.gi .dot.y{background:#F2C14E}.gi .dot.p{background:#B9A9FF}
+.nav2 a{display:block;font-size:13px;color:#A9B0AA;padding:10px;border-radius:10px}
+.nav2 a:hover{color:#fff;background:#121822}
+.made{margin-top:auto;background:#121820;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12px;color:#A9B0AA;line-height:1.6}
+.made a{color:var(--acc)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(circle at 72% 50%,var(--glow1,#16265a) 0%,var(--glow2,#0b1230) 35%,var(--bg) 70%);transition:background .5s}
+.stars i{position:absolute;width:3px;height:3px;background:#fff;opacity:.55;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 44px;position:relative;z-index:5;gap:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{font-size:13px;color:#A9B0AA;padding:8px 16px;border-radius:999px;border:1px solid #1F2633;transition:.2s}
+.tabs a:hover{color:#fff;border-color:#33405a}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.topr{display:flex;gap:10px;align-items:center}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid #1F2633;display:grid;place-items:center;font-size:14px;color:#A9B0AA;transition:.2s;background:none}
+.ic:hover{color:var(--acc);border-color:var(--acc)}
+.burger{display:none}
+
+.stage{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,520px) 1fr;align-items:center;padding:0 44px 130px;gap:20px}
+.info{position:relative;z-index:4}
+.k{font-size:12px;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.info h1{font-size:clamp(64px,8vw,112px);margin:14px 0 16px}
+.info p{font-size:16px;color:var(--soft);line-height:1.65;max-width:470px}
+.chips{display:flex;gap:8px;margin:22px 0 30px;flex-wrap:wrap}
+.chips span{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:7px 13px;color:#C9CFD8}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;white-space:nowrap;gap:10px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:15px;padding:18px 34px;border-radius:14px;border:0;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(59,240,166,.3)}
+.btn.off{background:#1A2130;color:#7A828E;pointer-events:none}
+.sec{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:14px;padding:17px 22px;font-size:14px;transition:.2s}
+.sec:hover{border-color:var(--acc);color:var(--acc)}
+
+.planet{position:relative;justify-self:center;width:min(100%,680px);aspect-ratio:1;animation:float 7s ease-in-out infinite}
+.planet img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 80px var(--pglow,rgba(70,150,255,.35)));transition:opacity .35s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.mark{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 6px rgba(59,240,166,.15),0 0 30px rgba(59,240,166,.5);pointer-events:none;opacity:0;transform:scale(.6);transition:.3s}
+.mark.show{opacity:1;transform:scale(1)}
+.tip{position:absolute;z-index:3;left:50%;top:50%;background:#0E1317;border:1px solid #2A3337;border-radius:14px;padding:11px 14px;width:210px;box-shadow:0 16px 40px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .25s;transform:translate(-50%,calc(-100% - 40px))}
+.tip.show{opacity:1}
+.tip b{display:flex;align-items:center;gap:8px;font-size:13px}
+.tip b i{width:9px;height:9px;border-radius:3px}
+.tip span{display:block;font-size:12px;color:#9AA29C;margin-top:5px;line-height:1.5}
+
+.areas{position:absolute;left:44px;right:44px;bottom:28px;z-index:4;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.a{background:rgba(13,16,22,.85);border:1px solid #1F2633;border-radius:14px;padding:12px 14px;font-size:12px;text-align:left;transition:.2s}
+.a:hover,.a.on{border-color:var(--acc)}
+.a i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.a small{display:block;color:#7A828E;font-size:11px;margin-top:3px}
+.steps{position:absolute;left:44px;right:44px;bottom:28px;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:rgba(13,16,22,.85);border:1px solid #1F2633;border-radius:14px;padding:12px 14px;font-size:12px}
+.st b{color:var(--acc);margin-right:6px}
+.st small{display:block;color:#7A828E;font-size:11px;margin-top:3px}
+
+/* ---------- SECTIONS ---------- */
+.s2{padding:90px 44px 0;scroll-margin-top:20px}
+.h2{font-size:clamp(36px,4.4vw,54px);margin:12px 0 30px;line-height:1}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s;text-align:left;width:100%}
+.f:hover{transform:translateY(-4px);border-color:#2b3646}
+.f.on{border-color:var(--acc);background:#10201B}
+.f .go{display:block;margin-top:12px;font-size:12px;color:var(--acc);font-weight:600}
+.fd{margin-top:16px;background:linear-gradient(120deg,#10201B,var(--card));border:1px solid #234536;border-radius:18px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.fd .fi{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:30px}
+.fd h3{font-size:20px}
+.fd p{font-size:14px;color:var(--soft);line-height:1.7;margin-top:6px}
+.fd ul{margin:12px 0 0 18px;color:var(--mut);font-size:13px;line-height:1.8}
+.f .fi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.f b{font-size:16px;display:block}
+.f span{font-size:13px;color:var(--mut);line-height:1.6;display:block;margin-top:6px}
+
+.wgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.big{border-radius:20px;border:1px solid var(--line);background:radial-gradient(circle at 50% 55%,#16265a,var(--card) 70%);display:grid;place-items:center;padding:26px;position:relative;min-height:420px}
+.big .pw{position:relative;width:80%;aspect-ratio:1}
+.big .pw img{width:100%;height:100%;image-rendering:pixelated}
+.big .cap{position:absolute;left:22px;top:20px;font-size:12px;color:#A9B0AA;z-index:2}
+.amap{display:none;width:100%;height:100%;flex-direction:column;gap:14px}
+.amap.show{display:flex}
+.amap .frame{flex:1;min-height:300px;border-radius:14px;overflow:hidden;background:#2f7fd8;display:grid;place-items:center;border:1px solid #2A3337}
+.amap img{width:100%;height:100%;object-fit:contain}
+.amap .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.amap h3{font-family:'Anton';font-weight:400;font-size:30px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.amap h3 i{width:12px;height:12px;border-radius:3px}
+.amap p{font-size:13px;color:var(--mut);margin-top:4px}
+.back{border:1px solid var(--line2);background:none;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap}
+.back:hover{border-color:var(--acc);color:var(--acc)}
+.pw.hide{display:none}
+.alist{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.al{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;transition:.2s}
+.al:hover,.al.on{border-color:var(--acc);background:#10201B}
+.al i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.al b{font-size:14px}
+.al span{display:block;font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.al.play{display:grid;place-items:center;color:var(--acc);font-size:13px;font-weight:600}
+
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative}
+.md .mi2{font-size:30px}
+.md b{display:block;font-size:17px;margin:14px 0 6px}
+.md span{font-size:13px;color:var(--mut);line-height:1.6}
+.md em{position:absolute;top:18px;right:18px;font-style:normal;font-size:10px;letter-spacing:.1em;padding:5px 10px;border-radius:999px;background:#16241F;color:var(--acc);border:1px solid #234536}
+.md em.hub{background:#2A1D12;color:#FFB07A;border-color:#4A2E18}
+.md em.soon{background:#1A1830;color:#B9A9FF;border-color:#2C2750}
+.bsub{font-size:14px;color:var(--soft);line-height:1.65;max-width:620px;margin:-6px 0 22px}.bsub b{color:var(--acc);font-weight:600}
+.bosses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bo{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.bo .pic{height:220px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,#1B2A3A,#0A0D12 75%);position:relative}
+.bo .pic img{max-width:80%;max-height:190px;image-rendering:pixelated}
+.bo .pic em{position:absolute;top:14px;left:14px;font-style:normal;font-size:10px;letter-spacing:.1em;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+.bo .bi{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bo b{font-size:18px}
+.bo .row{display:flex;flex-wrap:wrap;gap:6px}
+.bo .row span{font-size:12px;color:var(--ink);background:#141A22;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.bo p{font-size:13px;color:var(--mut);line-height:1.6;margin:0}
+.bo button{background:none;border:0;margin-top:auto;align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);padding:8px 0}
+.bo button:hover{text-decoration:underline}
+.lootH{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:34px 0 14px}.lootH p{font-size:14px;color:var(--soft);margin:0}.lootH b{color:var(--ink)}
+.loot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;position:relative;overflow:hidden}
+.lw:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 50%,var(--glow),transparent 55%);opacity:.35;pointer-events:none}
+.lw .wi{width:72px;height:84px;flex:none;display:grid;place-items:center;position:relative}
+.lw .wi img{max-width:78%;max-height:78%;image-rendering:pixelated;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .3s}
+.lw:hover .wi img{transform:rotate(-8deg) scale(1.06)}
+.lw .wt{position:relative;display:flex;flex-direction:column;gap:8px}
+.lw em{font-style:normal;font-size:10px;letter-spacing:.1em;color:#9CC8FF;font-weight:600}
+.lw b{font-size:17px}
+.lw .lst{display:flex;flex-wrap:wrap;gap:6px}
+.lw .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line);color:var(--ink)}
+.raid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:linear-gradient(120deg,#1E1230,#121722 60%);border:1px solid #3A2656;border-radius:20px;overflow:hidden}
+.raid .rp{min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,rgba(124,58,237,.32),transparent 65%);padding:20px}
+.raid .rp img{max-width:90%;max-height:240px;image-rendering:pixelated}
+.raid .rt{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.raid em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#FF8A8A;font-weight:700}
+.raid b{font-size:26px;line-height:1.1}.raid p{font-size:14px;color:var(--soft);line-height:1.65;margin:0}
+.raid .lst{display:flex;flex-wrap:wrap;gap:6px}.raid .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line)}
+.spon{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.sp .pic{height:190px;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,#2A2416,#0A0D12 75%);padding:14px}
+.sp .pic img{max-width:88%;max-height:160px;image-rendering:pixelated}
+.sp .si{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.sp em{font-style:normal;font-size:10px;letter-spacing:.1em;color:#FFC46B;font-weight:700}
+.sp b{font-size:17px}
+.sp .by{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;color:var(--soft);background:#141A22;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sp .by strong{color:var(--ink);font-weight:600}
+img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
+@media(max-width:600px){.loot,.spon{grid-template-columns:1fr}}
+.upd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.u small{font-size:11px;color:var(--acc);letter-spacing:.12em}
+.u b{display:block;font-size:17px;margin:10px 0 8px}
+.u span{font-size:13px;color:var(--mut);line-height:1.6}
+
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.m{border-radius:20px;padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;border:1px solid var(--line);text-align:left;transition:.25s}
+.m:hover{transform:translateY(-4px)}
+.m .mi{position:absolute;right:20px;top:20px;width:72px;height:72px;object-fit:contain}
+.m small{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+.m b{font-family:'Anton';font-weight:400;font-size:34px;text-transform:uppercase;margin:6px 0;line-height:1}
+.m span{font-size:13px;color:rgba(255,255,255,.7)}
+.m .pill{display:inline-block;margin-top:14px;background:#fff;color:#090B10;font-weight:600;font-size:12px;padding:9px 15px;border-radius:999px;width:max-content}
+
+.cta{margin:90px 44px 0;border:1px solid var(--line);border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:30px;background:linear-gradient(120deg,var(--card),#0D1E19);scroll-margin-top:20px}
+.cta .h2{margin:12px 0 10px}
+.cta p{color:var(--mut);font-size:14px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:36px 44px 44px;color:#5F6772;font-size:13px}
+footer a:hover{color:var(--acc)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.rv.in .fade{animation:fadeIn .45s ease}
+.fade{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1200px){
+  .areas{grid-template-columns:repeat(4,1fr)}
+  .stage{padding-bottom:190px}
+}
+@media (max-width:1024px){
+  .app{grid-template-columns:1fr}
+  aside{position:fixed;inset:0 auto 0 0;width:280px;z-index:60;transform:translateX(-100%);transition:transform .3s;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  aside.open{transform:none}
+  .side{height:100%}
+  .burger{display:grid}
+  .shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+  .shade.on{opacity:1;pointer-events:auto}
+  .top{padding:20px 28px}
+  .tabs{display:none}
+  .stage{grid-template-columns:1fr;padding:10px 28px 30px;text-align:left}
+  .planet{width:min(100%,560px);order:-1}
+  .areas,.steps{position:static;padding:0 28px 30px;grid-template-columns:repeat(4,1fr)}
+  .s2{padding:80px 28px 0}
+  .cta{margin:80px 28px 0;flex-direction:column;align-items:flex-start}
+  footer{padding:30px 28px 40px}
+  .feat,.upd,.modes,.bosses{grid-template-columns:1fr 1fr}
+  .wgrid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .top{padding:16px 18px}
+  .stage{padding:0 18px 26px}
+  .info h1{font-size:clamp(52px,15vw,76px)}
+  .btn{padding:16px 26px}
+  .areas,.steps{padding:0 18px 26px;grid-template-columns:1fr 1fr}
+  .s2{padding:70px 18px 0}
+  .cta{margin:70px 18px 0;padding:30px 22px}
+  footer{padding:26px 18px 36px}
+  .feat,.upd,.more,.alist,.modes,.bosses{grid-template-columns:1fr}
+  .fd{grid-template-columns:1fr;padding:20px}
+  .amap .frame{min-height:220px}
+  .big{min-height:300px}
+  .tip{width:180px}
+}
+@media (max-width:400px){
+  .btns{flex-direction:column}
+  .btn,.sec{justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="shade" id="shade"></div>
+<div class="app">
+
+<!-- ========== SIDEBAR / LIBRARY ========== -->
+<aside id="aside">
+  <div class="side">
+    <a href="#" class="logo"><i>Z</i><span class="an">Zephalon</span></a>
+    <div class="lbl">LIBRARY</div>
+    <div class="lib" id="lib"></div>
+    <div class="lbl">STUDIO</div>
+    <div class="nav2">
+      <a href="#about">About Zephalon</a>
+      <a href="#updates">Updates</a>
+      <a href="#about">Contact</a>
+      <a href="https://ericjanalegado.vercel.app" target="_blank" rel="noopener">Eric Jan's portfolio</a>
+    </div>
+    <div class="made">Made in the Philippines 🇵🇭<br><a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener">Open for collabs ↗</a></div>
+  </div>
+</aside>
+
+<!-- ========== MAIN ========== -->
+<main>
+  <div class="hero" id="hero">
+    <div class="stars">
+      <i style="left:8%;top:22%"></i><i style="left:44%;top:12%;animation-delay:-1s"></i><i style="left:58%;top:80%;animation-delay:-2s"></i>
+      <i style="left:92%;top:16%;animation-delay:-3s"></i><i style="left:36%;top:62%;animation-delay:-1.5s"></i><i style="left:96%;top:56%"></i>
+    </div>
+    <div class="top">
+      <button class="ic burger" id="burger" aria-label="Open library">☰</button>
+      <div class="tabs">
+        <a href="#hero" class="on">Overview</a>
+        <a href="#world" id="tabWorld">World</a>
+        <a href="#features">Features</a>
+        <a href="#bosses" id="tabBosses">Bosses</a>
+        <a href="#modes" id="tabModes" style="display:none">Modes</a>
+        <a href="#updates">Updates</a>
+      </div>
+      <div class="topr">
+        <a class="ic" href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a class="ic" href="mailto:ericjanalegado98@gmail.com" aria-label="Email">@</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="info fade" id="info">
+        <div class="k" id="gTag"></div>
+        <h1 class="an" id="gTitle"></h1>
+        <p id="gDesc"></p>
+        <div class="chips" id="gChips"></div>
+        <div class="btns"><a class="btn" id="gPlay" target="_blank" rel="noopener">▶ PLAY NOW</a><a class="sec" id="gSec" href="#features">See features</a></div>
+      </div>
+      <div class="planet" id="planet">
+        <img id="gPlanet" src="img/world-planet.png" alt="">
+        <div class="mark" id="mark"></div>
+        <div class="tip" id="tip"><b><i id="tipC"></i><span id="tipT"></span></b><span id="tipD"></span></div>
+      </div>
+    </div>
+    <div class="areas" id="areas"></div>
+    <div class="steps" id="steps" style="display:none"></div>
+  </div>
+
+  <section class="s2 rv" id="features">
+    <div class="k">FEATURES</div>
+    <div class="h2 an" id="featTitle"></div>
+    <div class="feat" id="feat"></div>
+    <div class="fd" id="fd"></div>
+  </section>
+
+  <section class="s2 rv" id="modes" style="display:none">
+    <div class="k">GAME MODES</div>
+    <div class="h2 an">Pick your <span class="out">mode</span></div>
+    <div class="modes" id="modeList"></div>
+  </section>
+
+  <section class="s2 rv" id="world">
+    <div class="k">THE WORLD</div>
+    <div class="h2 an">Seven areas, <span class="out">one world</span></div>
+    <div class="wgrid">
+      <div class="big"><span class="cap" id="cap">Pick an area to see its map</span>
+        <div class="pw" id="pw"><img src="img/world-planet.png" alt="Maple Acres world map"></div>
+        <div class="amap" id="amap">
+          <div class="frame"><img id="amImg" src="" alt=""></div>
+          <div class="row"><div><h3><i id="amC"></i><span id="amT"></span></h3><p id="amD"></p></div><button class="back" id="amBack">← Whole world</button></div>
+        </div>
+      </div>
+      <div class="alist" id="alist"></div>
+    </div>
+  </section>
+
+  <section class="s2 rv" id="bosses">
+    <div class="k">WORLD BOSSES</div>
+    <div class="h2 an">Hunt the <span class="out">bosses</span></div>
+    <p class="bsub">Go on a boss hunt to win <b>rare weapons and items</b> you cannot get anywhere else. Start with the Cyclops for coal, then take on the Orc and the Skeleton King for the rare drops.</p>
+    <div class="bosses" id="bossList"></div>
+    <div class="lootH"><div class="k" style="margin:0">RARE LOOT</div><p>Drops from the <b>Orc</b> and the <b>Skeleton King</b>. Every weapon hits for 10 damage and gives a bonus stat.</p></div>
+    <div class="loot" id="lootList"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#FF8A8A">BOSS RAID</div><p>The biggest fight in Maple Acres. You will need a full party.</p></div>
+    <div class="raid" id="raidCard"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#FFC46B">SPONSORED ITEMS</div><p>Special items made possible by our sponsors. Thank you for supporting the game!</p></div>
+    <div class="spon" id="sponList"></div>
+  </section>
+
+  <section class="s2 rv" id="updates">
+    <div class="k">UPDATES</div>
+    <div class="h2 an">What's <span class="out">new</span></div>
+    <div class="upd">
+      <div class="u"><small>DEC 2026 · MAPLE ACRES</small><b>World map is live</b><span>All seven areas are now linked by bridges. Start your trip at the Tree of Life.</span></div>
+      <div class="u"><small>NOV 2026 · MAPLE ACRES</small><b>Houses and Village Hall jobs</b><span>Buy a house, decorate it and take on jobs to earn coins.</span></div>
+      <div class="u"><small>2026 · ZONEBREAK</small><b>ZoneBreak is playable</b><span>Play the story, hold off zombie waves, survive the Blood Moon or fight in Battle Royale.</span></div>
+    </div>
+  </section>
+
+  <section class="s2 rv">
+    <div class="k">MORE FROM ZEPHALON</div>
+    <div class="h2 an">Other <span class="out">games</span></div>
+    <div class="more" id="more"></div>
+  </section>
+
+  <div class="cta rv" id="about">
+    <div>
+      <div class="k">ABOUT THE STUDIO</div>
+      <div class="h2 an">Made by one dev in the Philippines</div>
+      <p>Zephalon is Eric Jan Alegado's indie studio. Got an idea or want to collab? Send a message.</p>
+    </div>
+    <a class="btn" href="mailto:ericjanalegado98@gmail.com">Contact me ↗</a>
+  </div>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Zephalon Studio</span>
+    <span><a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:ericjanalegado98@gmail.com">Email</a> · <a href="https://ericjanalegado.vercel.app" target="_blank" rel="noopener">Portfolio</a></span>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+  /* ---------- DATA ---------- */
+  var AREAS=[
+    {k:'maple',n:'Maple Acres',s:'Village',c:'#5AB8FF',x:74,y:24,d:'The village, farms, market and your house.'},
+    {k:'tree',n:'Tree of Life',s:'Centre',c:'#7EE04F',x:58,y:38,d:'The centre of the world. Every bridge starts here.'},
+    {k:'island',n:'The Island',s:'Volcano',c:'#FF7A3D',x:28,y:26,d:'A volcano island with lava and rare finds.'},
+    {k:'desert',n:'Desert',s:'Oasis',c:'#F4D78E',x:26,y:55,d:'Mesas, old ruins and a hidden oasis.'},
+    {k:'frontier',n:'Frontier',s:'Forest',c:'#55B347',x:82,y:52,d:'A deep forest with winding paths.'},
+    {k:'abandoned',n:'Abandoned Village',s:'Old village',c:'#B9A9FF',x:27,y:80,d:'Empty houses in quiet woods.'},
+    {k:'snow',n:'Snow Land',s:'Everest',c:'#DDEBFA',x:68,y:82,d:'Ice fields and the tallest peak in the world.'}
+  ];
+  var GAMES={
+    maple:{name:'Maple Acres',sub:'Farming RPG',thumb:'img/maple-leaf.png',dot:'',status:'Playable',
+      tag:'Now playing · Free · Browser',title:'Maple<br>Acres',
+      desc:'An online farming RPG. Grow crops and build your house, then grab your gear for PvP battles, dungeons and world bosses across seven areas.',
+      chips:['🌾 Farming','⚔️ PvP','🗝️ Dungeons','🐉 Bosses','👥 Online'],
+      play:'https://maple-acres.mapleacres.workers.dev/',planet:'img/world-planet.png',glow:['#16265a','#0b1230'],pglow:'rgba(70,150,255,.35)',
+      featTitle:'Life in <span class="out">Maple Acres</span>',
+      feat:[['🌾','#1E2A14','Farming','Plant, water and harvest crops through the seasons.'],['🍳','#2A1D12','Cooking','Turn your harvest into meals that restore energy.'],['🔨','#1A1F2E','Crafting','Make tools, furniture and items at the workbench.'],['🏠','#2A1620','Housing','Buy a house and decorate it your way.'],['📋','#12262A','Village Hall jobs','Take on jobs and earn coins for the village.'],['👥','#1D1A30','Play online','Meet friends, trade at the market and explore together.'],['⚔️','#2E1416','PvP battles','Fight other players and prove who is the strongest.'],['🗝️','#1C1A2E','Dungeons','Go deep underground for monsters and loot.'],['🐉','#2A2012','Boss hunts','Hunt world bosses for rare weapons and items.']],},
+    zb:{name:'ZoneBreak',sub:'Zombie shooter',thumb:'img/zb-icon.png',dot:'',status:'Playable',
+      tag:'Now playing · Free · Browser & itch.io',title:'Zone<br>Break',
+      desc:'A top-down zombie shooter with many ways to play. Follow the story, hold off zombie waves, survive the Blood Moon or fight other players in Battle Royale.',
+      chips:['🧟 Zombies','📖 Story','🎯 Battle Royale','👥 Online'],
+      play:'https://zonebreak.itch.io/zonebreak',planet:'img/zb-planet.png',glow:['#3a160c','#1a0b08'],pglow:'rgba(255,122,45,.4)',
+      modes:[['📖','Story: Day Zero','Playable','Follow the story across Act 1, 2 and 3. Read the clues to clear each chapter. Easy gives coins, Hard gives tickets.'],
+             ['🧟','Zombie Defense','Playable','Hold your ground against wave after wave of zombies. Fix the doors, upgrade your defenses and stay alive.'],
+             ['🌕','Blood Moon','Playable','The night gets darker and the zombies get stronger. Survive the Blood Moon with your team.'],
+             ['🎯','Battle Royale','Playable','Drop in, grab loot and fight other players. Stay inside the zone and be the last one standing.'],
+             ['🚢','The Ship','Hub','Your home base between matches. Visit the Armory, test guns at the Range and check the Hall of Fame.'],
+             ['🏝','Island','Coming soon','A shared island for story finishers. Cut trees, farm, craft, build a house and trade at the Market.']],
+      featTitle:'Inside <span class="out">ZoneBreak</span>',
+      feat:[['🧟','#2A1A12','Zombie waves','Each wave brings more zombies. Survive as long as you can.'],['🔫','#2A1620','Weapons & Armory','Pick your guns at the Armory and test them at the Range.'],['🪙','#2A2412','Coins & tickets','Earn coins and tickets from matches and story chapters.'],['🏆','#1E2A14','Badges & Hall of Fame','Reach higher waves to earn badges and get on the Hall of Fame.'],['🌕','#1D1A30','Blood Moon nights','A harder night mode with stronger zombies.'],['👥','#12262A','Online play','Team up with friends or fight them in Battle Royale.']]},
+    rpg:{name:'New RPG',sub:'Coming soon',thumb:'',dot:'p',status:'Coming soon',
+      tag:'Coming soon',title:'New<br>RPG',
+      desc:'An adventure RPG where you pick a class and go on quests. Planning has started.',
+      chips:['🏹 Archer','⚔ Warrior','🔮 Mage'],
+      play:null,planet:null,glow:['#1e1838','#0e0b1c'],
+      featTitle:'Pick your <span class="out">class</span>',
+      feat:[['🏹','#1E2A14','Archer','Strike from range with bow and arrows.'],['⚔','#2A1620','Warrior','Get close and take the hits.'],['🔮','#1D1A30','Mage','Cast spells and control the fight.']]}
+  };
+  var FD={"PvP battles": ["Not everything in Maple Acres is peaceful. Face other players in PvP and see who has the better gear and skill.", ["Upgrade your weapons and armor first", "Bring food to restore energy", "Team up with friends"]], "Dungeons": ["Dungeons are dark places full of monsters. Clear them with your friends and come back with rare loot.", ["Go in with a full party", "Watch your health", "Rare drops wait at the end"]], "Boss hunts": ["Three bosses roam the world: the Cyclops, the Orc and the Skeleton King. Each one respawns on its own timer. The Cyclops drops coal, while the Orc and the Skeleton King drop rare weapons and items.", ["Check the Bosses section for spawn times", "Bring friends for the harder bosses", "Hunt the Orc and Skeleton King for rare drops"]], "Online play": ["ZoneBreak is online. Team up with friends in Story, Zombie Defense and Blood Moon, or fight each other in Battle Royale.", ["Invite friends to your team", "Chat with players on the ship", "Climb the Hall of Fame together"]], "Farming": ["Your farm is where every day starts. Clear the land, plant seeds, water them and harvest when they are ready.", ["Water your crops so they keep growing", "Sell your harvest at the market for coins", "Save some crops for cooking"]], "Cooking": ["Use what you grow to cook meals. Food brings back your energy so you can keep working and exploring.", ["Mix different crops to make new dishes", "Eat when your energy is low", "Some meals sell for more than raw crops"]], "Crafting": ["Turn materials into tools, furniture and useful items at the workbench.", ["Gather wood and stone around the world", "Better tools make farm work faster", "Craft furniture for your house"]], "Housing": ["Buy your own house in the village and decorate it the way you like.", ["Save coins from farming and jobs", "Place furniture you crafted or bought", "Show your house to friends"]], "Village Hall jobs": ["Visit the Village Hall to take on jobs. Finish them to earn coins and help the village grow.", ["Check the Village Hall for new jobs", "Jobs are a steady way to earn coins", "Some jobs send you to other areas"]], "Play online": ["Maple Acres is online, so you can meet other players, trade at the market and explore the world together.", ["Trade items with other players", "Explore the seven areas as a group", "Chat and help new farmers"]], "Archer": ["Attack from far away with bow and arrows.", ["Keep your distance", "Great for picking off enemies"]], "Warrior": ["Fight up close and take the hits for your team.", ["Strong and tough", "Lead the charge"]], "Mage": ["Cast spells to damage and control the battle.", ["Powerful spells", "Stay behind your team"]], "Zombie waves": ["Zombies come in waves, and every wave is bigger than the last. Work with your team, fix the doors and keep fighting.", ["Fix doors with coins to slow zombies down", "Stick together with your team", "Save grenades for big waves"]], "Weapons & Armory": ["The Armory on the ship is where you get your weapons. Try them first at the Range before you jump into a match.", ["Test guns at the Range", "Carry a main gun and a backup", "Pick weapons that fit the mode"]], "Coins & tickets": ["Matches and story chapters reward you with coins and tickets. Hard story chapters give tickets.", ["Use coins in matches to fix and upgrade", "Play Hard mode for tickets", "Spend wisely on gear"]], "Badges & Hall of Fame": ["Every wave you reach counts. Go higher to unlock badges and get your name on the Hall of Fame.", ["Badges show your best wave", "Top players appear on the Hall of Fame", "Beat your own record"]], "Blood Moon nights": ["When the Blood Moon rises, the map goes dark and zombies hit harder. Only the best teams make it to morning.", ["Stay near light and cover", "Watch your teammates' backs", "Bring healing items"]]};
+  var ORDER=['maple','zb','rpg'];
+
+  // simple svg logos for games without an image
+  var SVG={
+    rpg:'<svg viewBox="0 0 64 64" width="100%" height="100%"><path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14Z" fill="#2B2350" stroke="#B9A9FF" stroke-width="2"/><path d="M24 40 L40 24 M38 22 h4 v4 M26 24 L40 40 M22 38 v4 h4" stroke="#EEEAFF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+  };
+  function thumb(id,g){return g.thumb?'<img src="'+g.thumb+'" alt="" style="'+(id==='maple'?'image-rendering:pixelated;padding:6px':'')+'">':SVG[id];}
+  function $(id){return document.getElementById(id);}
+
+  /* ---------- LIBRARY ---------- */
+  var lib=$('lib');
+  ORDER.forEach(function(id){
+    var g=GAMES[id], b=document.createElement('button');
+    b.className='gi'; b.dataset.id=id;
+    b.innerHTML='<span class="th">'+thumb(id,g)+'</span><span><b>'+g.name+'</b><span>'+g.sub+'</span></span><span class="dot '+g.dot+'"></span>';
+    b.addEventListener('click',function(){select(id);closeSide();window.scrollTo({top:0,behavior:'smooth'});});
+    lib.appendChild(b);
+  });
+
+  /* ---------- AREAS ---------- */
+  var areasEl=$('areas'), alist=$('alist');
+  AREAS.forEach(function(a,i){
+    var b=document.createElement('button');
+    b.className='a'; b.innerHTML='<i style="background:'+a.c+'"></i>'+a.n+'<small>'+a.s+'</small>';
+    b.addEventListener('mouseenter',function(){showArea(i);});
+    b.addEventListener('focus',function(){showArea(i);});
+    b.addEventListener('click',function(){openArea(i);document.getElementById('world').scrollIntoView({behavior:'smooth',block:'start'});});
+    areasEl.appendChild(b);
+    var c=document.createElement('button');
+    c.className='al'; c.innerHTML='<i style="background:'+a.c+'"></i><b>'+a.n+'</b><span>'+a.d+'</span>';
+    c.addEventListener('click',function(){openArea(i);});
+    alist.appendChild(c);
+  });
+  var pl=document.createElement('a');
+  pl.className='al play'; pl.href=GAMES.maple.play; pl.target='_blank'; pl.rel='noopener'; pl.textContent='▶ Play Maple Acres';
+  alist.appendChild(pl);
+
+  function showArea(i){
+    if(current!=='maple')return;
+    var a=AREAS[i], m=$('mark'), t=$('tip');
+    m.style.left=a.x+'%'; m.style.top=a.y+'%'; m.classList.add('show');
+    t.style.left=Math.min(70,Math.max(30,a.x))+'%'; t.style.top=a.y+'%';
+    $('tipC').style.background=a.c; $('tipT').textContent=a.n; $('tipD').textContent=a.d;
+    t.classList.add('show');
+    areasEl.querySelectorAll('.a').forEach(function(el,j){el.classList.toggle('on',j===i);});
+  }
+  function hideArea(){ $('mark').classList.remove('show'); $('tip').classList.remove('show'); }
+  areasEl.addEventListener('mouseleave',hideArea);
+  function openArea(i){
+    var a=AREAS[i];
+    $('pw').classList.add('hide'); $('amap').classList.add('show'); $('cap').style.display='none';
+    $('amImg').src='img/areas/'+a.k+'.png'; $('amImg').alt=a.n+' map';
+    $('amC').style.background=a.c; $('amT').textContent=a.n; $('amD').textContent=a.d;
+    var am=$('amap'); am.classList.remove('fade'); void am.offsetWidth; am.classList.add('fade');
+    alist.querySelectorAll('.al').forEach(function(el,j){el.classList.toggle('on',j===i);});
+  }
+  function wholeWorld(){
+    $('pw').classList.remove('hide'); $('amap').classList.remove('show'); $('cap').style.display='';
+    alist.querySelectorAll('.al').forEach(function(el){el.classList.remove('on');});
+  }
+  $('amBack').addEventListener('click',wholeWorld);
+
+  /* ---------- BOSSES ---------- */
+  var BOSSES=[
+    {img:'cyclops',n:'Cyclops',lv:'COMMON',area:0,where:'Maple Acres map',when:'Every 3 hours',loot:'⛏️ Coal',d:'A one-eyed brute with a spiked club. It shows up on the Maple Acres map often and drops coal, so it is a good first hunt.'},
+    {img:'orc',n:'Orc',lv:'RARE',area:5,loot:'🎁 Rare weapons &amp; items',where:'Abandoned Village',when:'Twice a week',d:'A huge two-headed orc with a spiked log and a shield. Bring friends and good armor.'},
+    {img:'skeleton-king',n:'Skeleton King',lv:'LEGENDARY',area:4,loot:'🎁 Rare weapons &amp; items',where:'Frontier cave',when:'Once a week',d:'The king of the dead waits in the cave of the Frontier with a flaming sword and shield. The hardest fight in the world.'}
+  ];
+  var LVC={COMMON:'#9FE3B8',RARE:'#9CC8FF',LEGENDARY:'#FFC46B'};
+  $('bossList').innerHTML=BOSSES.map(function(b,i){return '<div class="bo"><div class="pic"><em style="color:'+LVC[b.lv]+'">'+b.lv+'</em><img src="img/bosses/'+b.img+'.gif" alt="'+b.n+'" loading="lazy"></div><div class="bi"><b>'+b.n+'</b><div class="row"><span>📍 '+b.where+'</span><span>⏱ '+b.when+'</span><span>'+b.loot+'</span></div><p>'+b.d+'</p><button data-a="'+b.area+'">See on map →</button></div></div>';}).join('');
+  var LOOT=[
+    {img:'aetherfang',n:'Aetherfang',glow:'#8B6CF0',bonus:'💧 +50 MP',bc:'#9CC8FF'},
+    {img:'bloodbloom',n:'Bloodbloom',glow:'#D9454A',bonus:'❤️ +100 HP',bc:'#FF8A8A'},
+    {img:'jadewarden',n:'Jadewarden',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
+  ];
+  $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
+  $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
+  var SPON=[
+    {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},
+    {img:'frost-beast',n:'Frost Beast',by:'John Michael Hugo Baldo'},
+    {img:'crimson-moth',n:'Crimson Moth',by:'Pafnucio Emmanuel Jayme'}
+  ];
+  $('sponList').innerHTML=SPON.map(function(x){return '<div class="sp"><div class="pic"><img src="img/'+x.img+'.gif" alt="'+x.n+'" loading="lazy"></div><div class="si"><em>SPONSORED ITEM</em><b>'+x.n+'</b><div class="by"><span>💛 Sponsored by</span><strong>'+x.by+'</strong></div></div></div>';}).join('');
+  /* small protection: no right-click or drag on game art */
+  document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault();});
+  $('bossList').querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){openArea(+btn.dataset.a);document.getElementById('world').scrollIntoView({behavior:'smooth'});});});
+
+  /* ---------- ZONEBREAK STEPS ---------- */
+  $('steps').innerHTML=[['1','Pick a mode','Story, Defense, Blood Moon or BR'],['2','Gear up','Armory and Range on the ship'],['3','Survive','Zombies, waves and other players'],['4','Earn','Coins, tickets and badges']]
+    .map(function(s){return '<div class="st"><b>'+s[0]+'</b>'+s[1]+'<small>'+s[2]+'</small></div>';}).join('');
+
+  /* ---------- SELECT GAME ---------- */
+  var current='maple';
+  function select(id){
+    current=id; var g=GAMES[id];
+    lib.querySelectorAll('.gi').forEach(function(b){b.classList.toggle('on',b.dataset.id===id);});
+    var info=$('info'); info.classList.remove('fade'); void info.offsetWidth; info.classList.add('fade');
+    $('gTag').textContent=g.tag; $('gTitle').innerHTML=g.title; $('gDesc').textContent=g.desc;
+    $('gChips').innerHTML=g.chips.map(function(c){return '<span>'+c+'</span>';}).join('');
+    var play=$('gPlay');
+    if(g.play){play.classList.remove('off');play.href=g.play;play.textContent='▶ PLAY NOW';play.removeAttribute('aria-disabled');if(g.play==='#')play.removeAttribute('target');else play.target='_blank';}
+    else{play.classList.add('off');play.removeAttribute('href');play.textContent=g.status.toUpperCase();play.setAttribute('aria-disabled','true');}
+    var hero=$('hero'); hero.style.setProperty('--glow1',g.glow[0]); hero.style.setProperty('--glow2',g.glow[1]);
+    var p=$('planet'), img=$('gPlanet');
+    if(g.planet){p.style.display='';img.src=g.planet;img.alt=g.name+' world';p.style.setProperty('--pglow',g.pglow);}
+    else{p.style.display='none';}
+    hideArea();
+    $('areas').style.display=id==='maple'?'':'none';
+    $('steps').style.display=id==='zb'?'':'none';
+    $('world').style.display=id==='maple'?'':'none';
+    $('tabWorld').style.display=id==='maple'?'':'none';
+    $('bosses').style.display=id==='maple'?'':'none';
+    $('tabBosses').style.display=id==='maple'?'':'none';
+    $('modes').style.display=g.modes?'':'none';
+    $('tabModes').style.display=g.modes?'':'none';
+    if(g.modes){$('modeList').innerHTML=g.modes.map(function(m){return '<div class="md"><em class="'+(m[2]==='Playable'?'':(m[2]==='Hub'?'hub':'soon'))+'">'+m[2].toUpperCase()+'</em><div class="mi2">'+m[0]+'</div><b>'+m[1]+'</b><span>'+m[3]+'</span></div>';}).join('');}
+    $('gSec').href=id==='maple'?'#world':(g.modes?'#modes':'#features');
+    $('gSec').textContent=id==='maple'?'Explore the world':(g.modes?'See game modes':'See features');
+    $('featTitle').innerHTML=g.featTitle;
+    $('feat').innerHTML=g.feat.map(function(f,i){return '<button class="f" data-i="'+i+'"><div class="fi" style="background:'+f[1]+'">'+f[0]+'</div><b>'+f[2]+'</b><span>'+f[3]+'</span><span class="go">See more ↓</span></button>';}).join('');
+    $('feat').querySelectorAll('.f').forEach(function(b){b.addEventListener('click',function(){showFeat(g,+b.dataset.i,true);});});
+    showFeat(g,0,false);
+    // other games
+    var cols={maple:'linear-gradient(160deg,#3a2410,#120c08)',zb:'linear-gradient(160deg,#3a1a0e,#120a08)',rpg:'linear-gradient(160deg,#1e1838,#0b0a16)'};
+    var blurbs={maple:'Farm, cook, craft and explore with friends.',zb:'Story, zombie waves, Blood Moon and Battle Royale.',rpg:'Archer, Warrior or Mage. Pick your path.'};
+    var kinds={maple:'FARMING RPG',zb:'ZOMBIE SHOOTER',rpg:'RPG'};
+    $('more').innerHTML=ORDER.filter(function(o){return o!==id;}).map(function(o){
+      var G=GAMES[o], img=o==='zb'?'<img class="mi" src="img/zb-planet.png" alt="" style="image-rendering:pixelated">':(o==='maple'?'<img class="mi" src="img/maple-leaf.png" alt="" style="image-rendering:pixelated">':'<span class="mi">'+SVG[o]+'</span>');
+      return '<button class="m" data-id="'+o+'" style="background:'+cols[o]+'">'+img+'<small>'+kinds[o]+' · '+G.status.toUpperCase()+'</small><b>'+G.name+'</b><span>'+blurbs[o]+'</span>'+(G.play?'<span class="pill">Open game →</span>':'')+'</button>';
+    }).join('');
+    $('more').querySelectorAll('.m').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.id);window.scrollTo({top:0,behavior:'smooth'});});});
+    try{history.replaceState(null,'','#'+id);}catch(e){}
+  }
+
+  function showFeat(g,i,scroll){
+    var f=g.feat[i], d=FD[f[2]]||[f[3],[]];
+    $('feat').querySelectorAll('.f').forEach(function(b,j){b.classList.toggle('on',j===i);});
+    var fd=$('fd');
+    fd.innerHTML='<div class="fi" style="background:'+f[1]+'">'+f[0]+'</div><div><h3>'+f[2]+'</h3><p>'+d[0]+'</p>'+(d[1].length?'<ul>'+d[1].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>':'')+'</div>';
+    fd.classList.remove('fade'); void fd.offsetWidth; fd.classList.add('fade');
+    if(scroll){var r=fd.getBoundingClientRect(); if(r.bottom>window.innerHeight||r.top<0) fd.scrollIntoView({behavior:'smooth',block:'center'});}
+  }
+
+  /* ---------- MOBILE SIDEBAR ---------- */
+  var aside=$('aside'), shade=$('shade');
+  function closeSide(){aside.classList.remove('open');shade.classList.remove('on');}
+  $('burger').addEventListener('click',function(){aside.classList.add('open');shade.classList.add('on');});
+  shade.addEventListener('click',closeSide);
+  aside.querySelectorAll('.nav2 a').forEach(function(a){a.addEventListener('click',closeSide);});
+
+  /* ---------- TABS ACTIVE ---------- */
+  var tabs=document.querySelectorAll('.tabs a');
+  function onScroll(){
+    var cur='#hero';
+    ['#features','#modes','#world','#bosses','#updates'].forEach(function(h){var el=document.querySelector(h);if(el&&el.offsetParent!==null&&el.getBoundingClientRect().top<200)cur=h;});
+    tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('href')===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---------- REVEAL ---------- */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+    rv.forEach(function(el){io.observe(el);});
+  }else{rv.forEach(function(el){el.classList.add('in');});}
+
+  $('yr').textContent=new Date().getFullYear();
+  var start=(location.hash||'').replace('#','');
+  select(GAMES[start]?start:'maple');
+  onScroll();
+})();
+</script>
+</body>
+</html>

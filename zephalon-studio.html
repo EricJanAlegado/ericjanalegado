@@ -487,11 +487,11 @@ footer a:hover{color:var(--acc)}
   var LVC={COMMON:'#9FE3B8',RARE:'#9CC8FF',LEGENDARY:'#FFC46B'};
   $('bossList').innerHTML=BOSSES.map(function(b,i){return '<div class="bo"><div class="pic"><em style="color:'+LVC[b.lv]+'">'+b.lv+'</em><img src="img/bosses/'+b.img+'.gif" alt="'+b.n+'" loading="lazy"></div><div class="bi"><b>'+b.n+'</b><div class="row"><span>📍 '+b.where+'</span><span>⏱ '+b.when+'</span><span>'+b.loot+'</span></div><p>'+b.d+'</p><button data-a="'+b.area+'">See on map →</button></div></div>';}).join('');
   var LOOT=[
-    {img:'void-blade',n:'Void Blade',glow:'#8B6CF0',bonus:'💧 +50 MP',bc:'#9CC8FF'},
-    {img:'crimson-fang',n:'Crimson Fang',glow:'#D9454A',bonus:'❤️ +100 HP',bc:'#FF8A8A'},
-    {img:'emerald-blade',n:'Emerald Blade',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
+    {img:'aetherfang',n:'Aetherfang',glow:'#8B6CF0',bonus:'💧 +50 MP',bc:'#9CC8FF'},
+    {img:'bloodbloom',n:'Bloodbloom',glow:'#D9454A',bonus:'❤️ +100 HP',bc:'#FF8A8A'},
+    {img:'jadewarden',n:'Jadewarden',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
   ];
-  $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/loot/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
+  $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
   $('bossList').querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',function(){openArea(+btn.dataset.a);document.getElementById('world').scrollIntoView({behavior:'smooth'});});});
 
   /* ---------- ZONEBREAK STEPS ---------- */

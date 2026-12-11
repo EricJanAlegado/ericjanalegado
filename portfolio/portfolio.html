@@ -33,8 +33,9 @@ img{display:block;max-width:100%}
 .app{display:grid;grid-template-columns:300px 1fr;gap:22px;max-width:1440px;margin:0 auto;padding:22px}
 
 /* ---------- SIDEBAR ---------- */
-aside{position:sticky;top:22px;height:calc(100vh - 44px);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:24px 18px;display:flex;flex-direction:column;overflow-y:auto}
-.prof{text-align:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
+aside{position:sticky;top:22px;height:calc(100vh - 44px);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+aside::-webkit-scrollbar{display:none}
+.prof{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .ava{width:108px;height:108px;border-radius:50%;margin:0 auto;padding:4px;background:conic-gradient(var(--acc),#7C5CFF,var(--acc))}
 .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#1B2533}
 .prof small{display:block;margin-top:14px;font-size:12px;color:var(--mut)}
@@ -47,7 +48,7 @@ aside{position:sticky;top:22px;height:calc(100vh - 44px);background:var(--panel)
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc);box-shadow:none}
-nav.menu{display:flex;flex-direction:column;gap:4px;padding:18px 0}
+nav.menu{display:flex;flex-direction:column;gap:3px;padding:14px 0}
 nav.menu a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;font-size:14px;color:var(--soft);transition:.2s}
 nav.menu a i{font-style:normal;width:22px;text-align:center}
 nav.menu a:hover{background:var(--card2);color:var(--ink)}
@@ -57,6 +58,10 @@ nav.menu a.on{background:var(--acc-soft);color:var(--acc);font-weight:500}
 .status i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
 .theme{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-size:15px}
 .theme:hover{border-color:var(--acc);color:var(--acc)}
+@media (min-width:1025px) and (max-height:860px){.ava{width:84px;height:84px}.prof small{margin-top:10px}.soc{margin:10px 0}nav.menu{padding:10px 0;gap:2px}nav.menu a{padding:9px 14px}.sfoot{padding:10px 12px}aside{padding:18px 16px}}
+@media (min-width:1025px) and (max-height:720px){.ava{width:64px;height:64px}.prof small{display:none}.prof h2{margin-top:8px;font-size:18px}nav.menu a{padding:7px 12px;font-size:13.5px}.btn{padding:9px 12px}}
+.zlogo{width:min(78%,300px);height:auto;filter:drop-shadow(0 10px 30px rgba(59,240,166,.18))}
+.cl a i img{width:22px;height:22px;display:block}
 
 /* mobile top bar */
 .topbar{display:none}
@@ -309,7 +314,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
         </div>
         <div class="pj">
           <div class="vis" style="background:radial-gradient(circle at 50% 60%,#0E2A22,#07090B 70%)">
-            <div class="zl"><i>Z</i>ZEPHALON</div>
+            <img class="zlogo" src="img/zephalon-logo.svg" alt="Zephalon Studio logo">
           </div>
           <div class="in">
             <div class="k">My game studio</div>
@@ -343,7 +348,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:
       <div class="cl">
         <a href="mailto:ericjanalegado98@gmail.com" id="mail"><i>@</i><div><b>Email</b><span>ericjanalegado98@gmail.com</span></div></a>
         <a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener"><i>f</i><div><b>Facebook</b><span>facebook.com/EricJanAlegado98</span></div></a>
-        <a href="https://zephalon-studio.vercel.app" target="_blank" rel="noopener"><i>Z</i><div><b>Zephalon Studio</b><span>Play my games</span></div></a>
+        <a href="https://zephalon-studio.vercel.app" target="_blank" rel="noopener"><i><img src="img/zephalon-icon.svg" alt=""></i><div><b>Zephalon Studio</b><span>Play my games</span></div></a>
       </div>
     </section>
 

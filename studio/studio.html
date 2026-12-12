@@ -188,6 +188,38 @@ aside{background:var(--side);border-right:1px solid #1A1F28}
 .sp b{font-size:17px}
 .sp .by{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;color:var(--soft);background:#141A22;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .sp .by strong{color:var(--ink);font-weight:600}
+.leg{position:relative;display:grid;border-radius:22px;overflow:hidden;border:1px solid #2B4A78;background:radial-gradient(circle at 50% 45%,rgba(90,160,255,.28),transparent 60%),linear-gradient(160deg,#122340,#0C121C 70%);min-height:440px;outline:none;cursor:pointer}
+.leg>.lg-hero,.leg>.lg-items{grid-area:1/1}
+.leg .lg-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;transition:opacity .35s,transform .35s}
+.leg .lg-hero img{width:230px;max-width:60%;image-rendering:pixelated;filter:drop-shadow(0 0 28px rgba(110,180,255,.45)) drop-shadow(0 12px 18px rgba(0,0,0,.5));animation:legfloat 3.2s ease-in-out infinite}
+@keyframes legfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.leg .lg-hero em{font-style:normal;font-size:10px;letter-spacing:.14em;font-weight:700;color:#FFD36B}
+.leg .lg-hero b{font-size:28px;line-height:1.1;text-align:center}
+.leg .lg-hint{font-size:12.5px;color:#9CC8FF;background:rgba(10,18,30,.6);border:1px solid #2B4A78;border-radius:999px;padding:6px 14px}
+.leg .lg-hint .lg-t{display:none}
+.leg .lg-items{padding:22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,rgba(14,28,52,.97),rgba(9,13,20,.98));opacity:0;visibility:hidden;transform:scale(.98);transition:opacity .35s,transform .35s,visibility .35s}
+@media(hover:hover) and (min-width:641px){.leg:hover .lg-items{opacity:1;visibility:visible;transform:none}.leg:hover .lg-hero{opacity:0;transform:scale(.96)}}
+.leg:focus-visible .lg-items,.leg.open .lg-items{opacity:1;visibility:visible;transform:none}
+.leg:focus-visible .lg-hero,.leg.open .lg-hero{opacity:0;transform:scale(.96)}
+.leg .lg-ih{display:flex;align-items:center;gap:12px}
+.leg .lg-ih img{width:46px;image-rendering:pixelated}
+.leg .lg-ih b{font-size:19px}.leg .lg-ih em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;font-weight:700;color:#FFD36B}
+.leg .lg-ig{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.leg .lg-it{background:rgba(20,30,46,.85);border:1px solid #2B4A78;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;min-width:0}
+.leg .lg-it .lg-ii{width:56px;height:56px;flex:none;display:grid;place-items:center;background:radial-gradient(circle,rgba(110,180,255,.22),transparent 70%);border-radius:12px}
+.leg .lg-it .lg-ii img{max-width:48px;max-height:48px;image-rendering:pixelated}
+.leg .lg-it .lg-tx{min-width:0;display:flex;flex-direction:column;gap:5px}
+.leg .lg-it small{font-size:10px;letter-spacing:.1em;color:#9CC8FF;font-weight:600}
+.leg .lg-it b{font-size:14.5px}
+.leg .lg-it .lg-st{display:flex;flex-wrap:wrap;gap:4px}
+.leg .lg-it .lg-st span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#0F1620;border:1px solid var(--line)}
+.leg .lg-bonus{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--soft);background:rgba(255,211,107,.08);border:1px solid rgba(255,211,107,.35);border-radius:12px;padding:10px 14px}
+.leg .lg-bonus strong{color:#FFD36B;font-size:11px;letter-spacing:.12em}
+.leg .lg-bonus span{font-weight:600;color:var(--ink)}
+@media(hover:none){.leg .lg-hint .lg-m{display:none}.leg .lg-hint .lg-t{display:inline}}
+@media(max-width:900px){.leg .lg-ig{grid-template-columns:1fr 1fr}}
+@media(hover:none),(max-width:640px){.leg .lg-items{display:none}.leg.open .lg-items,.leg:focus-visible .lg-items{display:flex}.leg.open .lg-hero,.leg:focus-visible .lg-hero{display:none}.leg .lg-hint .lg-m{display:none}.leg .lg-hint .lg-t{display:inline}}
+@media(max-width:640px){.leg{min-height:400px}.leg.open{min-height:0}.leg .lg-ig{grid-template-columns:1fr}.leg .lg-hero b{font-size:23px}}
 img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
@@ -361,6 +393,8 @@ footer a:hover{color:var(--acc)}
     <div class="bosses" id="bossList"></div>
     <div class="lootH"><div class="k" style="margin:0">RARE LOOT</div><p>Drops from the <b>Orc</b> and the <b>Skeleton King</b>. Every weapon hits for 10 damage and gives a bonus stat.</p></div>
     <div class="loot" id="lootList"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#FFD36B">LEGENDARY SET</div><p>The <b>Sky Legend</b> set. Six pieces that make you one of the toughest players in the world.</p></div>
+    <div class="leg" id="legCard" tabindex="0" aria-label="Sky Legend set, show items"></div>
     <div class="lootH"><div class="k" style="margin:0;color:#FF8A8A">BOSS RAID</div><p>The biggest fight in Maple Acres. You will need a full party.</p></div>
     <div class="raid" id="raidCard"></div>
     <div class="lootH"><div class="k" style="margin:0;color:#FFC46B">SPONSORED ITEMS</div><p>Special items made possible by our sponsors. Thank you for supporting the game!</p></div>
@@ -517,6 +551,21 @@ footer a:hover{color:var(--acc)}
     {img:'jadewarden',n:'Jadewarden',glow:'#1F9D55',bonus:'🛡️ +50 Armor',bc:'#9FE3B8'}
   ];
   $('lootList').innerHTML=LOOT.map(function(w){return '<div class="lw" style="--glow:'+w.glow+'"><div class="wi"><img src="img/'+w.img+'.png" alt="'+w.n+'" loading="lazy"></div><div class="wt"><em>RARE WEAPON</em><b>'+w.n+'</b><div class="lst"><span>⚔️ 10 Damage</span><span style="color:'+w.bc+'">'+w.bonus+'</span></div></div></div>';}).join('');
+  var LEG=[
+    {img:'sky-render',n:'Skyrender',slot:'SWORD',st:['⚔️ 35 Damage','❤️ +200 HP','🛡️ +50 Armor']},
+    {img:'sky-aegis',n:'Skyaegis',slot:'SHIELD',st:['🛡️ +20% Armor','💨 +10% Dodge']},
+    {img:'sky-dread',n:'Skydread',slot:'HELMET',st:['❤️ +50 HP','🛡️ +10% Armor','✨ +5% Skill Resist','💚 +2 HP/sec']},
+    {img:'sky-dread-plate',n:'Skydread Plate',slot:'ARMOR',st:['❤️ +50 HP']},
+    {img:'sky-dread-legguards',n:'Skydread Legguards',slot:'LEGS',st:['❤️ +50 HP']},
+    {img:'sky-dread-treads',n:'Skydread Treads',slot:'BOOTS',st:['❤️ +50 HP']}
+  ];
+  var lc=$('legCard');
+  lc.innerHTML='<div class="lg-hero"><img src="img/legend/sky-legend-set.gif" alt="Hero wearing the Sky Legend set" loading="lazy"><em>LEGENDARY SET</em><b>Sky Legend</b><span class="lg-hint"><span class="lg-m">Hover to see the items</span><span class="lg-t">Tap to see the items</span></span></div>'
+    +'<div class="lg-items"><div class="lg-ih"><img src="img/legend/sky-legend-set.gif" alt=""><div><em>LEGENDARY SET · 6 PIECES</em><b>Sky Legend</b></div></div><div class="lg-ig">'
+    +LEG.map(function(x){return '<div class="lg-it"><div class="lg-ii"><img src="img/legend/'+x.img+'.gif" alt="'+x.n+'" loading="lazy"></div><div class="lg-tx"><small>'+x.slot+'</small><b>'+x.n+'</b><div class="lg-st">'+x.st.map(function(s){return '<span>'+s+'</span>';}).join('')+'</div></div></div>';}).join('')
+    +'</div><div class="lg-bonus"><strong>FULL SET BONUS</strong><span>🛡️ +10% Armor</span><span>💨 +10% Dodge</span></div></div>';
+  lc.addEventListener('click',function(){if(!matchMedia('(hover:hover) and (min-width:641px)').matches)lc.classList.toggle('open');});
+  lc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lc.classList.toggle('open');}});
   $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
   var SPON=[
     {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},

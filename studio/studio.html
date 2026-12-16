@@ -255,6 +255,38 @@ html.zi-lock,html.zi-lock body{overflow:hidden}
 .dlm li b{color:var(--ink)}
 .dlm .note{font-size:12px;color:var(--mut);background:#0C1117;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5}
 .dlm .btn{justify-content:center;padding:15px 20px}
+.cmb{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(59,240,166,.45);background:rgba(59,240,166,.1);color:var(--acc);font-size:13px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.cmb .cmb-ic{display:none}
+@media(max-width:600px){.cmb .cmb-ic{display:inline}.cmb i{display:none}}
+.cmb:hover{background:rgba(59,240,166,.2);transform:translateY(-1px)}
+.cmb i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(59,240,166,.25);animation:cmpulse 1.8s infinite}
+@keyframes cmpulse{50%{box-shadow:0 0 0 6px rgba(59,240,166,0)}}
+.cmp{position:fixed;inset:0;z-index:510;visibility:hidden;pointer-events:none}
+.cmp.show{visibility:visible;pointer-events:auto}
+.cmp .bg{position:absolute;inset:0;background:rgba(4,6,10,.7);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.cmp.show .bg{opacity:1}
+.cmp .pn{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#0F151D;border-left:1px solid var(--line2);padding:28px 26px;display:flex;flex-direction:column;gap:18px;overflow:auto;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cmp.show .pn{transform:none}
+.cmp .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:18px;cursor:pointer}
+.cmp em{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--acc);font-weight:700;display:flex;align-items:center;gap:7px}
+.cmp em i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:cmpulse 1.8s infinite}
+.cmp h3{font-size:26px;line-height:1.15;margin:6px 0 0}
+.cmp .lead{font-size:14px;color:var(--soft);line-height:1.6;margin:0}
+.cmp .price{background:linear-gradient(120deg,#10261D,#121A22);border:1px solid #23503D;border-radius:16px;padding:16px 18px}
+.cmp .price b{display:block;font-size:30px;color:var(--acc);font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.02em}
+.cmp .price span{font-size:12.5px;color:var(--mut);line-height:1.5}
+.cmp .k2{font-size:10px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.cmp .what{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmp .what div{background:#131B24;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:9px}
+.cmp .what div i{font-style:normal;font-size:18px}
+.cmp ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:cs}
+.cmp li{display:flex;gap:12px;font-size:13.5px;color:var(--soft);line-height:1.5;counter-increment:cs}
+.cmp li:before{content:counter(cs);flex:none;width:24px;height:24px;border-radius:8px;background:#18222C;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc)}
+.cmp li b{color:var(--ink)}
+.cmp .btn{justify-content:center;padding:16px 20px;margin-top:auto}
+.cmp .alt{text-align:center;font-size:12.5px;color:var(--mut)}
+.cmp .alt a{color:var(--ink);text-decoration:underline}
+@media(max-width:600px){.cmb span{display:none}.cmb{padding:0 12px}.cmp .pn{padding:24px 20px}}
 img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
@@ -457,6 +489,18 @@ function zAnim(svg){
 })();
 </script>
 <div class="shade" id="shade"></div>
+<div class="cmp" id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmpT"><div class="bg" data-cmx></div><div class="pn">
+<button type="button" class="x" data-cmx aria-label="Close">×</button>
+<div><em><i></i>COMMISSIONS · OPEN</em><h3 id="cmpT">Pixel art commissions</h3></div>
+<p class="lead">Need pixel art for your game or project? I draw sprites, items and animations in the same style as Maple Acres.</p>
+<div class="price"><b>$5 – $100</b><span>Per piece. The final price depends on the size, detail and animation.</span></div>
+<div class="k2">WHAT I MAKE</div>
+<div class="what"><div><i>🧍</i>Characters &amp; sprites</div><div><i>⚔️</i>Weapons &amp; items</div><div><i>👾</i>Monsters &amp; bosses</div><div><i>🎞️</i>GIF animations</div></div>
+<div class="k2">HOW IT WORKS</div>
+<ol><li><span>Send me a <b>message on Facebook</b> with your idea. Reference pictures help a lot.</span></li><li><span>We agree on the <b>price and details</b> before I start.</span></li><li><span>I draw it and send you the <b>finished PNG or GIF</b>.</span></li></ol>
+<a class="btn" href="https://m.me/EricJanAlegado98" target="_blank" rel="noopener">💬 Message me on Messenger</a>
+<div class="alt">or visit my <a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener">Facebook profile</a></div>
+</div></div>
 <div class="dlm" id="dlm" role="dialog" aria-modal="true" aria-labelledby="dlmT"><div class="box"><button type="button" class="x" id="dlmX" aria-label="Close">×</button><div><em id="dlmE">FREE · NO STORE NEEDED</em><h3 id="dlmT"></h3></div><ol id="dlmL"></ol><div class="note" id="dlmN"></div><a class="btn" id="dlmGo" target="_blank" rel="noopener">▶ OPEN MAPLE ACRES</a></div></div>
 
 <div class="app">
@@ -472,9 +516,10 @@ function zAnim(svg){
       <a href="#about">About Zephalon</a>
       <a href="#updates">Updates</a>
       <a href="#about">Contact</a>
+      <a href="#commission" data-cm>Pixel art commissions</a>
       <a href="https://ericjanalegado.vercel.app" target="_blank" rel="noopener">Eric Jan's portfolio</a>
     </div>
-    <div class="made">Made in the Philippines 🇵🇭<br><a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener">Open for collabs ↗</a></div>
+    <div class="made">Made in the Philippines 🇵🇭<br><a href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener">Open for collabs ↗</a><br><a href="#commission" data-cm>Commissions open ↗</a></div>
   </div>
 </aside>
 
@@ -496,6 +541,7 @@ function zAnim(svg){
         <a href="#updates">Updates</a>
       </div>
       <div class="topr">
+        <button type="button" class="cmb" data-cm><i></i><span>Commission</span><b style="font-weight:700" class="cmb-ic">🎨</b></button>
         <a class="ic" href="https://www.facebook.com/EricJanAlegado98/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
         <a class="ic" href="mailto:ericjanalegado98@gmail.com" aria-label="Email">@</a>
       </div>
@@ -751,6 +797,16 @@ function zAnim(svg){
   $('dlmX').addEventListener('click',closeDl);
   dlm.addEventListener('click',function(e){if(e.target===dlm)closeDl();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlm.classList.contains('show'))closeDl();});
+
+  /* ---------- COMMISSION PANEL ---------- */
+  var cmp=$('cmp'),cmLast=null;
+  function openCm(e){if(e)e.preventDefault();cmLast=document.activeElement;cmp.classList.add('show');document.documentElement.style.overflow='hidden';setTimeout(function(){cmp.querySelector('.x').focus();},50);
+    var sb=document.querySelector('.side.open, aside.open');if(sb&&$('shade'))$('shade').click();}
+  function closeCm(){cmp.classList.remove('show');document.documentElement.style.overflow='';if(cmLast&&cmLast.focus)cmLast.focus();}
+  document.querySelectorAll('[data-cm]').forEach(function(el){el.addEventListener('click',openCm);});
+  cmp.querySelectorAll('[data-cmx]').forEach(function(el){el.addEventListener('click',closeCm);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cmp.classList.contains('show'))closeCm();});
+  if(location.hash==='#commission')openCm();
   $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
   var SPON=[
     {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},

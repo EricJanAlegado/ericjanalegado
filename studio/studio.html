@@ -225,6 +225,16 @@ aside{background:var(--side);border-right:1px solid #1A1F28}
 #zIntro .zskip{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.14em;color:#5D6B66;font-weight:600}
 #zIntro.done{opacity:0;visibility:hidden}
 html.zi-lock,html.zi-lock body{overflow:hidden}
+.guard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:linear-gradient(120deg,#132514,#121722 60%);border:1px solid #2E5230;border-radius:20px;overflow:hidden}
+.guard .gp{min-height:260px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(110,200,80,.28),transparent 65%);padding:20px}
+.guard .gp img{max-width:80%;max-height:230px;image-rendering:pixelated}
+.guard .gt{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.guard em{font-style:normal;font-size:10px;letter-spacing:.12em;color:#9BE36A;font-weight:700}
+.guard b{font-size:26px;line-height:1.1}.guard p{font-size:14px;color:var(--soft);line-height:1.65;margin:0}
+.guard .lst{display:flex;flex-wrap:wrap;gap:6px}.guard .lst span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#141A22;border:1px solid var(--line)}
+.guard button{background:none;border:0;align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);padding:4px 0;cursor:pointer}
+.guard button:hover{text-decoration:underline}
+@media(max-width:760px){.guard{grid-template-columns:1fr}.guard .gp{min-height:200px}}
 img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
@@ -520,6 +530,8 @@ function zAnim(svg){
     <div class="h2 an">Hunt the <span class="out">bosses</span></div>
     <p class="bsub">Go on a boss hunt to win <b>rare weapons and items</b> you cannot get anywhere else. Start with the Cyclops for coal, then take on the Orc and the Skeleton King for the rare drops.</p>
     <div class="bosses" id="bossList"></div>
+    <div class="lootH"><div class="k" style="margin:0;color:#9BE36A">MAP PROTECTOR</div><p>Maple Acres has its own guardian watching over the village.</p></div>
+    <div class="guard" id="guardCard"></div>
     <div class="lootH"><div class="k" style="margin:0">RARE LOOT</div><p>Drops from the <b>Orc</b> and the <b>Skeleton King</b>. Every weapon hits for 10 damage and gives a bonus stat.</p></div>
     <div class="loot" id="lootList"></div>
     <div class="lootH"><div class="k" style="margin:0;color:#FFD36B">LEGENDARY SET</div><p>The <b>Sky Legend</b> set. Six pieces that make you one of the toughest players in the world.</p></div>
@@ -695,6 +707,9 @@ function zAnim(svg){
     +'</div><div class="lg-bonus"><strong>FULL SET BONUS</strong><span>🛡️ +10% Armor</span><span>💨 +10% Dodge</span></div></div>';
   lc.addEventListener('click',function(){if(!matchMedia('(hover:hover) and (min-width:641px)').matches)lc.classList.toggle('open');});
   lc.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();lc.classList.toggle('open');}});
+
+  /* ---------- MAP PROTECTOR ---------- */
+  $('guardCard').innerHTML='<div class="gp"><img src="img/elderbark-left.gif" alt="Elderbark" loading="lazy"></div><div class="gt"><em>MAP PROTECTOR · MAPLE ACRES</em><b>Elderbark</b><div class="lst"><span>🌳 Ancient tree</span><span>🛡️ Guards Maple Acres</span></div><p>An old tree spirit with roots as deep as the village itself. Elderbark walks the roads of Maple Acres and keeps the farms, the market and every player in the village safe.</p></div>';
   $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
   var SPON=[
     {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},

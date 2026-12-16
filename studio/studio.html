@@ -235,6 +235,26 @@ html.zi-lock,html.zi-lock body{overflow:hidden}
 .guard button{background:none;border:0;align-self:flex-start;font-size:13px;font-weight:600;color:var(--acc);padding:4px 0;cursor:pointer}
 .guard button:hover{text-decoration:underline}
 @media(max-width:760px){.guard{grid-template-columns:1fr}.guard .gp{min-height:200px}}
+.dl{margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dl>span{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--mut)}
+.dl button{display:inline-flex;align-items:center;gap:8px;background:#121820;border:1px solid var(--line2);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.dl button:hover{border-color:var(--acc);transform:translateY(-1px)}
+.dl button svg{width:16px;height:16px;fill:currentColor}
+.dl button small{font-size:10px;color:var(--acc);font-weight:700;letter-spacing:.06em}
+.dlm{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(4,6,10,.72);backdrop-filter:blur(4px);padding:18px}
+.dlm.show{display:grid}
+.dlm .box{width:min(440px,100%);background:#10161E;border:1px solid var(--line2);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;position:relative;animation:dlin .25s ease}
+@keyframes dlin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.dlm .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:18px;cursor:pointer}
+.dlm em{font-style:normal;font-size:10px;letter-spacing:.12em;color:var(--acc);font-weight:700}
+.dlm h3{font-size:22px;margin:4px 0 0;display:flex;align-items:center;gap:10px}
+.dlm h3 svg{width:22px;height:22px;fill:currentColor}
+.dlm ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.dlm li{display:flex;gap:12px;font-size:14px;color:var(--soft);line-height:1.5;counter-increment:st}
+.dlm li:before{content:counter(st);flex:none;width:24px;height:24px;border-radius:8px;background:#18222C;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--acc)}
+.dlm li b{color:var(--ink)}
+.dlm .note{font-size:12px;color:var(--mut);background:#0C1117;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.5}
+.dlm .btn{justify-content:center;padding:15px 20px}
 img.nosave{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 @media(max-width:1100px){.loot,.spon{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.raid{grid-template-columns:1fr}.raid .rp{min-height:200px}}
@@ -437,6 +457,8 @@ function zAnim(svg){
 })();
 </script>
 <div class="shade" id="shade"></div>
+<div class="dlm" id="dlm" role="dialog" aria-modal="true" aria-labelledby="dlmT"><div class="box"><button type="button" class="x" id="dlmX" aria-label="Close">×</button><div><em id="dlmE">FREE · NO STORE NEEDED</em><h3 id="dlmT"></h3></div><ol id="dlmL"></ol><div class="note" id="dlmN"></div><a class="btn" id="dlmGo" target="_blank" rel="noopener">▶ OPEN MAPLE ACRES</a></div></div>
+
 <div class="app">
 
 <!-- ========== SIDEBAR / LIBRARY ========== -->
@@ -486,6 +508,7 @@ function zAnim(svg){
         <p id="gDesc"></p>
         <div class="chips" id="gChips"></div>
         <div class="btns"><a class="btn" id="gPlay" target="_blank" rel="noopener">▶ PLAY NOW</a><a class="sec" id="gSec" href="#features">See features</a></div>
+        <div class="dl" id="gDl"><span>DOWNLOAD FREE</span><button type="button" data-p="win"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Windows</button><button type="button" data-p="android"><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.4.4 0 0 0-.7-.4l-1.86 3.22a11.4 11.4 0 0 0-9.76 0L5.26 5.9a.4.4 0 1 0-.7.4L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</button><button type="button" data-p="ios"><svg viewBox="0 0 24 24"><path d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.45a4.2 4.2 0 0 0-3.32-1.8c-1.4-.14-2.76.83-3.47.83-.73 0-1.83-.81-3.01-.79a4.45 4.45 0 0 0-3.75 2.28c-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23a9.6 9.6 0 0 0 1.26-2.6 4 4 0 0 1-2.41-3.66zM14.1 5.86A4 4 0 0 0 15.04 3a4.1 4.1 0 0 0-2.68 1.38 3.85 3.85 0 0 0-.96 2.8 3.4 3.4 0 0 0 2.7-1.32z"/></svg>iPhone / iPad</button></div>
       </div>
       <div class="planet" id="planet">
         <img id="gPlanet" src="img/world-planet.png" alt="">
@@ -710,6 +733,24 @@ function zAnim(svg){
 
   /* ---------- MAP PROTECTOR ---------- */
   $('guardCard').innerHTML='<div class="gp"><img src="img/elderbark-left.gif" alt="Elderbark" loading="lazy"></div><div class="gt"><em>MAP PROTECTOR · MAPLE ACRES</em><b>Elderbark</b><div class="lst"><span>🌳 Ancient tree</span><span>🛡️ Guards Maple Acres</span></div><p>An old tree spirit with roots as deep as the village itself. Elderbark walks the roads of Maple Acres and keeps the farms, the market and every player in the village safe.</p></div>';
+
+  /* ---------- DOWNLOAD ---------- */
+  var DLS={
+    win:{t:'Windows',ic:0,st:['Open Maple Acres in <b>Chrome</b> or <b>Edge</b> on your PC.','Click the <b>Install</b> icon at the right side of the address bar (a small screen with an arrow).','Click <b>Install</b>. Maple Acres now has its own window and an icon on your desktop and Start menu.'],n:'No .exe needed. It installs straight from your browser and updates by itself.'},
+    android:{t:'Android',ic:1,st:['Open Maple Acres in <b>Chrome</b> on your phone.','Tap the <b>⋮</b> menu at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.','Open it from your home screen and turn your phone <b>sideways</b> to play.'],n:'No Play Store needed. The game updates by itself.'},
+    ios:{t:'iPhone / iPad',ic:2,st:['Open Maple Acres in <b>Safari</b>.','Tap the <b>Share</b> button (the square with an arrow up).','Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.','Open it from your home screen and turn your phone <b>sideways</b> to play.'],n:'No App Store needed. On iPhone this only works in Safari.'}
+  };
+  var dlm=$('dlm'),dlBtns=$('gDl').querySelectorAll('button'),dlLast=null;
+  function openDl(k){var d=DLS[k],g=GAMES[current];dlLast=document.activeElement;
+    $('dlmT').innerHTML=dlBtns[d.ic].querySelector('svg').outerHTML+'Install on '+d.t;
+    $('dlmL').innerHTML=d.st.map(function(x){return '<li><span>'+x+'</span></li>';}).join('');
+    $('dlmN').textContent=d.n; $('dlmGo').href=g.play; $('dlmGo').textContent='▶ OPEN '+g.name.toUpperCase();
+    dlm.classList.add('show'); $('dlmX').focus();}
+  function closeDl(){dlm.classList.remove('show'); if(dlLast&&dlLast.focus)dlLast.focus();}
+  dlBtns.forEach(function(b){b.addEventListener('click',function(){openDl(b.dataset.p);});});
+  $('dlmX').addEventListener('click',closeDl);
+  dlm.addEventListener('click',function(e){if(e.target===dlm)closeDl();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlm.classList.contains('show'))closeDl();});
   $('raidCard').innerHTML='<div class="rp"><img src="img/six-armed.gif" alt="Raid boss" loading="lazy"></div><div class="rt"><em>RAID BOSS</em><b>Six-Armed Spirit</b><div class="lst"><span>👥 Party raid</span><span>⚔️ Hardest boss</span></div><p>A six-armed spirit wrapped in a dark cloak, too strong to fight alone. Gather your friends, plan your attack and take it down together.</p></div>';
   var SPON=[
     {img:'shadow-wolf',n:'Shadow Wolf',by:'John Michael Hugo Baldo'},
@@ -742,6 +783,7 @@ function zAnim(svg){
     if(g.planet){p.style.display='';img.src=g.planet;img.alt=g.name+' world';p.style.setProperty('--pglow',g.pglow);}
     else{p.style.display='none';}
     hideArea();
+    $('gDl').style.display=id==='maple'?'':'none';
     $('areas').style.display=id==='maple'?'':'none';
     $('steps').style.display=id==='zb'?'':'none';
     $('world').style.display=id==='maple'?'':'none';
